@@ -1,7 +1,7 @@
 {
     "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
     "version": "1.0.0",
-    "generatedTime": 1796020679593,
+    "generatedTime": 1796062280794,
     "data": [
         {
             "type": "file",
@@ -23,7 +23,7 @@
             "type": "file",
             "name": "404.html",
             "size": 20569,
-            "hash": "92017f2fd45852d3b419f451ad356b8a0d8d8f57d1182fdbdc106498a8a77943"
+            "hash": "d3c363807fdf250ee43a091fe4a1a5a39d511e49c4cd58622c5ee1895ab37d88"
         },
         {
             "type": "file",
@@ -32,14 +32,14 @@
             "hash": "f85b6596cabc530d4b276da4d1d8cecd801ed83e1f1b8f7d1b2176441c9df5dd"
         },
         {
-            "type": "folder",
-            "name": "assets"
-        },
-        {
             "type": "file",
             "name": "contact.php",
             "size": 1722,
             "hash": "603c2aecc219c01e3598022fb99af348b5abc1004b9eef2a62dbd849e4a7b362"
+        },
+        {
+            "type": "folder",
+            "name": "assets"
         },
         {
             "type": "file",
@@ -67,7 +67,7 @@
             "type": "file",
             "name": "index.html",
             "size": 87066,
-            "hash": "0529de08805395b9d98b28d85b697f28ea54b80c97f3bb29d0d92589f60c68ce"
+            "hash": "38bbca54d5b55e01170175b8b6dfd070cad107ce6358a0334cbf64164650681a"
         },
         {
             "type": "file",
@@ -109,19 +109,19 @@
         },
         {
             "type": "file",
-            "name": "assets/index-ynhDp5T5.js",
-            "size": 646469,
-            "hash": "bd5d404a59eb172fd253fc8410f6bbb639dbf536c823ecc74f3cd2e758e79beb"
-        },
-        {
-            "type": "folder",
-            "name": "images/brand"
+            "name": "assets/index-r9Pnkmh4.js",
+            "size": 646954,
+            "hash": "acedcb4da19b9ff4c73c20ca1be5641e0c60aafd423060a72e523fbba8dee4e6"
         },
         {
             "type": "file",
             "name": "images/og-greyedge.webp",
             "size": 20620,
             "hash": "3333cac658d9fa2a9eadbb43601edda766a227983e2799ba0976ed9bba1ae66b"
+        },
+        {
+            "type": "folder",
+            "name": "images/brand"
         },
         {
             "type": "folder",
@@ -139,31 +139,31 @@
             "type": "file",
             "name": "seo/about.html",
             "size": 94012,
-            "hash": "baece73861419d014ce9e6077bb47f839b8a1ab98ba8e086ed33ba196aa578c6"
+            "hash": "9d7b3982df6823e17e4d57f43ad7ade3caabd1e92f07a3b397786f40e4544e5b"
         },
         {
             "type": "file",
             "name": "seo/accessibility.html",
             "size": 22221,
-            "hash": "46038782b5601d1b4c53a6f302e85a8f9beb0fdf940a736fe6a4bc9e84c742e1"
+            "hash": "132a700d5184ace2414cca22bc9d5d8a35444c684e41c939a295213306d9eea7"
         },
         {
             "type": "file",
             "name": "seo/approach.html",
             "size": 58178,
-            "hash": "e805b3354be8138b390e8dc183c2f2f0959b4806fb3b5ee395ec6c3e19df40b2"
+            "hash": "595e8b977b2b63dab660f4a777ba1b42074123408e8ad6aded2dd0509467c9c8"
         },
         {
             "type": "file",
             "name": "seo/contact.html",
             "size": 26677,
-            "hash": "10b9290d75988853399422b5d0328e812f530c8731c8e83e8ac503fa50214745"
+            "hash": "2064972d8b72ece304cf11a3cd6ec4e94bf089d750870ed3dcc96fb5aa23fa5c"
         },
         {
             "type": "file",
             "name": "seo/geothermal-101.html",
             "size": 105618,
-            "hash": "f6465b647c34d8666f4c057b0c88a3e2f626dd076488633527da6039cca60577"
+            "hash": "52ed1a5bc8ec944064862df41462535ad29224bc94cb0a70836f1028ebc90314"
         },
         {
             "type": "folder",
@@ -173,13 +173,13 @@
             "type": "file",
             "name": "seo/insights.html",
             "size": 47252,
-            "hash": "5b640cbff22d21c56331924d3b181deb2d60a58d731cc03acce03b92bbc3ec2a"
+            "hash": "5a5730860d8b35d7935d057fb81761f8665881e74186d22de40757e1b58eb6a2"
         },
         {
             "type": "file",
             "name": "seo/privacy.html",
             "size": 28980,
-            "hash": "1ea2322bd673e2d87db90766991f92e7a45f05060275a1dec0bebece6f6c44f5"
+            "hash": "6a79971ec66119f3687662f48a84212c6a651982ebfe810507a3791c2a796162"
         },
         {
             "type": "folder",
@@ -189,7 +189,7 @@
             "type": "file",
             "name": "seo/projects.html",
             "size": 58273,
-            "hash": "3cf84cf361a45ba7fd397f21bf4aadca2f59acc1da5cb21e62c626ff56dfff22"
+            "hash": "ec1031b211434b05f6b88ceca9e0f8080abf195629492bb20fe1f9e3a8bf4115"
         },
         {
             "type": "folder",
@@ -197,15 +197,15 @@
         },
         {
             "type": "file",
-            "name": "videos/greyedge-lockup.gif",
-            "size": 809734,
-            "hash": "e50102c287787fec124d71591c8c50a396876ccafd288d620c42f8ac148a68e9"
-        },
-        {
-            "type": "file",
             "name": "videos/hero-main.mp4",
             "size": 16832932,
             "hash": "534d9ed65d99963d5faa308308ac5cb5e47e700f94fe2ae6249e1ac67133908b"
+        },
+        {
+            "type": "file",
+            "name": "videos/greyedge-lockup.gif",
+            "size": 809734,
+            "hash": "e50102c287787fec124d71591c8c50a396876ccafd288d620c42f8ac148a68e9"
         },
         {
             "type": "file",
@@ -233,15 +233,15 @@
         },
         {
             "type": "file",
-            "name": "images/brand/logo-dark-v2.webp",
-            "size": 39876,
-            "hash": "4efd4c7cb71946a700635810d9ece7ecde0788a0c645a4be5103bb5acc0d630b"
-        },
-        {
-            "type": "file",
             "name": "images/brand/ge-mark.webp",
             "size": 3274,
             "hash": "cc50b24b0d76b05d8d5ab8ee0efcccb3be8087a6aafc41d1c5bf7e86e87398a3"
+        },
+        {
+            "type": "file",
+            "name": "images/brand/logo-dark-v2.webp",
+            "size": 39876,
+            "hash": "4efd4c7cb71946a700635810d9ece7ecde0788a0c645a4be5103bb5acc0d630b"
         },
         {
             "type": "file",
@@ -265,15 +265,15 @@
         },
         {
             "type": "file",
-            "name": "images/projects/aspen.webp",
-            "size": 395268,
-            "hash": "9966aa144b5c42b3abb9d7d265002eaf10bbacf330b7b7622aa93fc6ec0b7d4f"
-        },
-        {
-            "type": "file",
             "name": "images/projects/breckenridge.jpeg",
             "size": 277748,
             "hash": "9e8b2b5145a4f7f99e5437be5c9e625e84ff472c872a5c8f906fb0460cfd5056"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/aspen.webp",
+            "size": 395268,
+            "hash": "9966aa144b5c42b3abb9d7d265002eaf10bbacf330b7b7622aa93fc6ec0b7d4f"
         },
         {
             "type": "file",
@@ -297,15 +297,15 @@
         },
         {
             "type": "file",
-            "name": "images/projects/fraser.jpg",
-            "size": 154355,
-            "hash": "2382123ca7d717da0f58c06313ac1e34ba7150f5c9101e29875c96259bd3f91b"
-        },
-        {
-            "type": "file",
             "name": "images/projects/hayden.jpg",
             "size": 307134,
             "hash": "f685ec6a6595b2c92f42c21dd705b8cb7f9674b7f66b6ccb61feba0fda316479"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/fraser.jpg",
+            "size": 154355,
+            "hash": "2382123ca7d717da0f58c06313ac1e34ba7150f5c9101e29875c96259bd3f91b"
         },
         {
             "type": "file",
@@ -338,14 +338,14 @@
             "name": "images/projects/pitkin-county"
         },
         {
+            "type": "folder",
+            "name": "images/projects/steamboat-springs"
+        },
+        {
             "type": "file",
             "name": "images/projects/pitkin-county.jpg",
             "size": 291930,
             "hash": "676bbb335b94ccb3b93be5372ce84d57e6240ceeed7f62023cb52671aea7d6cb"
-        },
-        {
-            "type": "folder",
-            "name": "images/projects/steamboat-springs"
         },
         {
             "type": "file",
@@ -409,15 +409,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/atl-schematic-nextemp.png",
-            "size": 79630,
-            "hash": "f1e0ff80e13d2fb9ac8ee593ff28d2ee8a86aef56e00375f9e958eb3b0220b0d"
-        },
-        {
-            "type": "file",
             "name": "images/site/blueprints.webp",
             "size": 105000,
             "hash": "fea60da3f48816fb29616b68d7057abc78766c548642b2edb13c6caf766a4e2b"
+        },
+        {
+            "type": "file",
+            "name": "images/site/atl-schematic-nextemp.png",
+            "size": 79630,
+            "hash": "f1e0ff80e13d2fb9ac8ee593ff28d2ee8a86aef56e00375f9e958eb3b0220b0d"
         },
         {
             "type": "file",
@@ -679,15 +679,15 @@
         },
         {
             "type": "file",
-            "name": "images/team/cary-smith.webp",
-            "size": 77776,
-            "hash": "7edc6dfa3156190c55ece9da1672cdfa494539eed2feebcd465745536852a844"
-        },
-        {
-            "type": "file",
             "name": "images/team/bill-odonnell.webp",
             "size": 80182,
             "hash": "94d03934e74b04b31629dfe176f1a383f2b5cb26559dd2ca299f8b96d13d3eff"
+        },
+        {
+            "type": "file",
+            "name": "images/team/cary-smith.webp",
+            "size": 77776,
+            "hash": "7edc6dfa3156190c55ece9da1672cdfa494539eed2feebcd465745536852a844"
         },
         {
             "type": "file",
@@ -771,265 +771,265 @@
             "type": "file",
             "name": "seo/insights/advanced-thermal-response-testing.html",
             "size": 34046,
-            "hash": "4540ac0a6277eb5db182166857e4ec9f47ba0bb469f5a99e801bbedb475cbb0a"
+            "hash": "be4610ae0395c1aebd95faec7982672b864fac3b7a794260089a972fe0f42b34"
         },
         {
             "type": "file",
             "name": "seo/insights/colorado-mesa-university.html",
             "size": 34304,
-            "hash": "e204c5b6ba1e40732b4ed00da842c751786a47afb04a38eb4ef5383813910ac2"
+            "hash": "b608876f4695a290f344b64c2e3584f8f74a4a582ddb0c883e9fc6889f2f8378"
         },
         {
             "type": "file",
             "name": "seo/insights/colorado-policy-in-practice.html",
             "size": 35944,
-            "hash": "f8c3bcbdeb29ac29a37ef8b57b62ec39abfdfdfb83109208a0fcbf2fd24cfe4c"
+            "hash": "625c968ac5aed8d105e0d93136564b026ba060b72e8bcac58d70b6a2257e6beb"
         },
         {
             "type": "file",
             "name": "seo/insights/geo-power-and-tens.html",
             "size": 32253,
-            "hash": "ef418a03b4bd6e70b4d74867a3c1685671d83a5ca24a8e408fcbdb2f705b3d8c"
+            "hash": "7618b2f61807efbc8538567e9c03d66445cf2f69f05cf6df64c8b645e04ae30f"
         },
         {
             "type": "file",
             "name": "seo/insights/governance-first.html",
             "size": 35305,
-            "hash": "3557078984ef30edee8f6e8bfa162588bea8fa4d716171736e424189e52cbf6a"
+            "hash": "ef7167aafb9bce03ff03993dd479539bf56b3c4736dc0dbe9ac87421a5d6d93e"
         },
         {
             "type": "file",
             "name": "seo/insights/implementing-tens.html",
             "size": 33959,
-            "hash": "69096ab4ecc586b5d2beb4fa3eaf30575430bc99f7b8d5357053f6289028beed"
+            "hash": "12e783651d8bd37516be742d795948eefced915c006c04c0846479cf1d9e7050"
         },
         {
             "type": "file",
             "name": "seo/insights/lifecycle-cost.html",
             "size": 34119,
-            "hash": "92bbc8631d26282ca36b89d62fd5a6b5bf1a8dac372942ccefef2075bc1c73fd"
+            "hash": "d75fae84aa29a7fa252c9a5e194e2f710b87beb8c1d788c78d9e608956450b04"
         },
         {
             "type": "file",
             "name": "seo/insights/mountain-town-decarbonization.html",
             "size": 33209,
-            "hash": "88b51a6b5e1dbff198e91906b8cb0cb09026f33a714ed38d4c223887f4113a68"
+            "hash": "191a0a13be92f9f36de7fb68b517aceadfdac552493cdb2d5d42d909768b624b"
         },
         {
             "type": "file",
             "name": "seo/insights/multi-source-ambient-loops.html",
             "size": 37787,
-            "hash": "b0d48e17c2b71f969d09a79de345a70c81888aba9b3f8f479ca5ac2d44093c47"
-        },
-        {
-            "type": "file",
-            "name": "seo/insights/multisource-networks.html",
-            "size": 34076,
-            "hash": "cfb8b0f924db4ac29641e635bb5c60d98a47855f0d27e96c6c6b66ab4fb5b238"
+            "hash": "db8de47f0c9a9d997bf9645921f0a6063f83b559df0bc429b69fbeb7fd1be056"
         },
         {
             "type": "file",
             "name": "seo/insights/peak-demand.html",
             "size": 33137,
-            "hash": "dcbdf6abdd0fd8ccb34cf8f09f4e484ebc7190eefc029f99ee7144e34ceb2045"
+            "hash": "1ffe0c2aef132d6041f0d331b94fa108fd9ff4ec1542c0bc6a031661b18fc1ba"
+        },
+        {
+            "type": "file",
+            "name": "seo/insights/multisource-networks.html",
+            "size": 34076,
+            "hash": "ff4de3e8d01f717df6390fb97cc427d993f1921287638c732e531d05e376ff1f"
         },
         {
             "type": "file",
             "name": "seo/insights/pumping-energy.html",
             "size": 33169,
-            "hash": "254e63aeb5e1be8fe0b6b1565c5b83edcb7aa78fb6b083b152ed9aedec1abb5c"
+            "hash": "e96489c382702013c43535bbbcd4aa22a527853a524e79003bedf39d09fbeda1"
         },
         {
             "type": "file",
             "name": "seo/insights/weber-state-four-pipes.html",
             "size": 33553,
-            "hash": "9ea31b560612d36b5196106229e413b3b0e3cdac141057169c4ec6712c41ef4d"
+            "hash": "8d983c57a903d9cb2276e7255bc9df43ed803310cfacd42c18b570dd9ea1b3f6"
         },
         {
             "type": "file",
             "name": "seo/projects/32-zed-zero-energy-district.html",
             "size": 33281,
-            "hash": "758baa2afd1090105394869c4d5bffd622ec9f13854c6596e15c0b2be1a31c0d"
+            "hash": "17be38134b03e9001d7aedb18bbbc54d082626b15bf38a8578a8ee1e61a69634"
         },
         {
             "type": "file",
             "name": "seo/projects/aspen.html",
             "size": 34985,
-            "hash": "e0336d03cdda90fed9ccf834c1c8b17fd1e6e786f1653a248db7810e308f0ed3"
+            "hash": "15b684d610818be0302e9b507f0e538540a2586b37af836d1237a8d0b57d4bfd"
         },
         {
             "type": "file",
             "name": "seo/projects/breckenridge.html",
             "size": 32038,
-            "hash": "9e30a68a9df0974dd7b535363fe3b9875c43db9b0e7370d55b2872a4ec5a5d81"
+            "hash": "67a553dcc855bef727e8972cdb80ba85740b79a3cc8215c59f10da352e758fe5"
         },
         {
             "type": "file",
             "name": "seo/projects/colorado-mesa.html",
             "size": 33666,
-            "hash": "bc40df4b694dc2c1a6f22878ec7a1f1d917aa71f5a9981fc158b4fb29bc4a5c2"
+            "hash": "072e1ca787fe94630ef4cd952282ace9602859694403887febe49f8867d4558d"
         },
         {
             "type": "file",
             "name": "seo/projects/crested-butte.html",
             "size": 32051,
-            "hash": "22c17d51e687403b26b7944287e477edbfd658e3f5dfb2af408f3ad0798d3f80"
+            "hash": "672478590ee7b6d14158554d85640bc1de7b133f81b938e97799b086ca000404"
         },
         {
             "type": "file",
             "name": "seo/projects/fraser.html",
             "size": 32804,
-            "hash": "c0f440893f7538ec76031e928e6066cc48cb18f4659ce87a975f5d1f13c53f37"
+            "hash": "53fa8af0e5e9fc09d80632a0b2bd93818adacf20b3dfd948a7a855788a575fe7"
         },
         {
             "type": "file",
             "name": "seo/projects/hayden.html",
             "size": 30478,
-            "hash": "63d428d6e2e985827187248668924fc02e9a5e4669031ffd4973380cee5b7f91"
+            "hash": "c36e355c395d29228f9d06a279dc9f712c1dd2d381587c1a1069fb2babfe67d4"
         },
         {
             "type": "file",
             "name": "seo/projects/lexington.html",
             "size": 32147,
-            "hash": "223f8ca960cf2c33d2e8522d8537af4d929b89f7c6514c00523ee53e2f84b58d"
+            "hash": "adb193af48c61e0d217174e8d394d1efc07369818b29a54b8b0cfd778182a759"
         },
         {
             "type": "file",
             "name": "seo/projects/mountain-village.html",
             "size": 33971,
-            "hash": "1a089f2e37f4e4d8b55d27bafd80b7d05aa3f6fb1189b7eb2a09cbcbde0e3818"
+            "hash": "3c80d13ad205e20ea9fe7d3ccd0c17fa50214ec684ae92a66bbae77e18e0e74a"
         },
         {
             "type": "file",
             "name": "seo/projects/park-city.html",
             "size": 33252,
-            "hash": "a136a7e04195459f32e09338386fa86c7fa43a4ba2a39f7cf60ed9dc2dcde7f0"
+            "hash": "c49aa01bc08b9dd894890dc69216a3fd866b543818635194203c0b5a39646dd6"
         },
         {
             "type": "file",
             "name": "seo/projects/pitkin-county.html",
             "size": 35118,
-            "hash": "a1c4670247b800a56868a2472908c68848c055c2f29e6a7e91160cd395e36932"
+            "hash": "96fc0a5047525b587dcbe4aeae009ac4fd647945958a71456230021ed12d96dc"
         },
         {
             "type": "file",
             "name": "seo/projects/steamboat-springs.html",
             "size": 36735,
-            "hash": "091630d887825355766c6d7fdb3b53f0cbdac28ee68013e84f11e750e00febe8"
+            "hash": "ef798e7de3111ba523bbd8d06cfb9ab92575332c6d6817458f2d249f0a8359a6"
         },
         {
             "type": "file",
             "name": "seo/projects/telluride.html",
             "size": 32224,
-            "hash": "7ea5a75fbc7e16b9ceb02b009420645b63618d542ff7a05355377a40278ccfba"
+            "hash": "9aa073b9fa717be757272713f2fd892d2bcfec3679902feaba5a2a53751305d1"
         },
         {
             "type": "file",
             "name": "seo/projects/vail.html",
             "size": 35481,
-            "hash": "8b0e063a95524a34235fbb75a568262f986f600882ac64c91ee1c3fc319bb957"
+            "hash": "1bc8610e5e1f6fd109efa2020309ab2c70dc08b6a5e15ecab34cbac8a156832d"
         },
         {
             "type": "file",
             "name": "seo/projects/weber-state-university.html",
             "size": 36110,
-            "hash": "f9147fa660ecf6843f0094c15c03d3f944d2fd598d4fb5e5b9880f163e5271a8"
+            "hash": "5d7062af83ce1021ef32a0b7cb6db1a435caf8e14216dfecf07dc28555574c6b"
         },
         {
             "type": "file",
             "name": "seo/projects/winter-park.html",
             "size": 32125,
-            "hash": "f0d24948266d987152915fbf495229aa56e20b88c8944033f3c2c8ba26bd8f6a"
+            "hash": "d4cb73ae4931dd116542c955eb489ace834840ec4a9dc05220c7c29805991bcc"
         },
         {
             "type": "file",
             "name": "seo/team/bill-odonnell.html",
             "size": 28068,
-            "hash": "16cbe1e560d71728648507807d0915be7eaa680bac8d07f22e53db4bb9085c0e"
+            "hash": "3520cf0c9a62406ca4f0d1b6c09db0991a7e7ce24f7233a0fff59db3fc1713c1"
         },
         {
             "type": "file",
             "name": "seo/team/cary-smith.html",
             "size": 32642,
-            "hash": "9ae6b733027ceb3df377316002fee4a151041e7cab6c9a8d694c59e3162bc258"
+            "hash": "283f2a4e53c58ca633897afc6bdb77becf354eb3c3c18e7a57ef1b8d83349b6b"
         },
         {
             "type": "file",
             "name": "seo/team/delaini-moss-marriott.html",
             "size": 30406,
-            "hash": "f6975d4dc3a7e2f6c1514ce472a9db4dd028e23e831a9c640dd998177c53c4da"
+            "hash": "3a0a4c56f5e4d92f2d112a4e3f1f42deed2dc7f8e5b29a02acda187d87d2a96f"
         },
         {
             "type": "file",
             "name": "seo/team/garen-ewbank.html",
             "size": 34391,
-            "hash": "6c88370672bf8b3f8d36274e59d02d1c81bc58b7530e485a145c5ae14034222e"
+            "hash": "d3dde592981e0f77270505623f872f47ece0eb89860e8481fe760a76624482f0"
         },
         {
             "type": "file",
             "name": "seo/team/garry-sexton.html",
             "size": 31368,
-            "hash": "75cedf78033a10cabdc69556c2e44d0405341f588db7783ba508144c982fbf02"
+            "hash": "a890dd703575346967f0d5cfd9fde3bd3eecf2d90d604e414d43c7e4bc509354"
         },
         {
             "type": "file",
             "name": "seo/team/ian-talbot.html",
             "size": 29613,
-            "hash": "99d719c621a46d2ccbd6cbc77c7c434b59daf89aeac509bba3a6b59531c66318"
+            "hash": "4614e8e4de20c9cc908a106d3561c8332a85603451592a0c69e1bea994106b78"
         },
         {
             "type": "file",
             "name": "seo/team/jaiden-marriott.html",
             "size": 29717,
-            "hash": "6332b361e7d5349baf42da70e761482cd3d05504e6e4342dff3b3e13c54ec6a9"
+            "hash": "9cfcf84a25849955c93d91f44d97a587b432bd9c71e29a1df2ff430e406f5a19"
         },
         {
             "type": "file",
             "name": "seo/team/john-mclennan.html",
             "size": 30474,
-            "hash": "62ef26c4658ec2eaaa3efa09f1ed6d9027fbb4c1aab732afd680b582e1cac6e4"
+            "hash": "da309cf1e2b425ff7b5bd49464d77231659327c3c2b2a1261f22000e1c7b0244"
         },
         {
             "type": "file",
             "name": "seo/team/mark-smith.html",
             "size": 31413,
-            "hash": "7c56bb7838b67bb4b9c023e69b6cffc0d87442279f6dace8483ee5c3304f0169"
+            "hash": "d85583a8752f314eadfd6049ebeeffc4139692cb84c1ca5ca5084b8e1c505bc8"
         },
         {
             "type": "file",
             "name": "seo/team/matthew-garlick.html",
             "size": 33169,
-            "hash": "861bd5f61f5478cd3fe9c42ff9a0701c5876462660dc3c5d7cf94b1fd7e3655a"
+            "hash": "5236d0954265d624942a3e3a950d41f13af27f5eb2ed9cf659dbe2ff8e46b144"
         },
         {
             "type": "file",
             "name": "seo/team/megan-lim.html",
             "size": 32692,
-            "hash": "91cdef34e064029781f7e28ff82f9a3162620e0751777d6f21cdd2b245a94b3f"
+            "hash": "8e819a2e2d614d50b0743cf7a5f9d451b6dca175097fe39a1a4c99af7f34364b"
         },
         {
             "type": "file",
             "name": "seo/team/paul-bony.html",
             "size": 31615,
-            "hash": "fd2d7ad67dbf5a430ada7a3ab58668df38702ccc3e0f9a49149ad969dd408af5"
+            "hash": "1df32ab320cf2a2bac220d8f699b37aeed4a10507502695c5d912cb8450cbf26"
         },
         {
             "type": "file",
             "name": "seo/team/richard-b-white.html",
             "size": 30553,
-            "hash": "b2e1550c28aede4835efdabb46e70c897b19443c688243320864631563445fd2"
+            "hash": "5893c2adeb1460c55798202c0d38020ca5e6e6f67fbf5adf243d39166c345ed9"
         },
         {
             "type": "file",
             "name": "seo/team/roshan-revankar.html",
             "size": 31156,
-            "hash": "419573d014674ca582d899fb9da99ce383ea4aeb199c425a4923bb0133109fe9"
+            "hash": "2bd2323378f6714e15727dce8942455be36135c4336e6c57469f4ca58d6e135e"
         },
         {
             "type": "file",
             "name": "seo/team/stephen-hamstra.html",
             "size": 31843,
-            "hash": "26ad827a00518ac20833882a482abec5576b07344ec4a63fe1dad0d981b58550"
+            "hash": "a9f76d0a1281cef00ce6d4fea182ad1ed7d3b49ce96442869607b9a3cc141462"
         },
         {
             "type": "folder",
@@ -1095,15 +1095,15 @@
         },
         {
             "type": "file",
-            "name": "images/projects/crested-butte/gallery/geothermal-drill-rig-crew.jpg",
-            "size": 105258,
-            "hash": "76ea4e997fe31de7bbe3ff20f29b45373f9ca312ac2705b0001aae0d25698c36"
-        },
-        {
-            "type": "file",
             "name": "images/projects/crested-butte/gallery/geothermal-drill-rig-front.jpg",
             "size": 137686,
             "hash": "a8a5b5821976d0f5b209da6dea1a76279b4623b822b26782652c06f985cc5c39"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/crested-butte/gallery/geothermal-drill-rig-crew.jpg",
+            "size": 105258,
+            "hash": "76ea4e997fe31de7bbe3ff20f29b45373f9ca312ac2705b0001aae0d25698c36"
         },
         {
             "type": "file",
