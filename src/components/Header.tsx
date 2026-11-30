@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo'
 import { gaLabel } from '../lib/gaLabel'
 import { useScrolled } from '../lib/hooks'
+import { hashLinkProps } from './ScrollToTop'
 import { Btn, Container } from './ui'
 
 interface SubItem {
@@ -61,7 +62,7 @@ function navPanelId(label: string) {
 
 export default function Header() {
   const scrolled = useScrolled(32)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileSection, setMobileSection] = useState<string | null>(null)
@@ -80,7 +81,7 @@ export default function Header() {
   useEffect(() => {
     setMobileOpen(false)
     setOpenMenu(null)
-  }, [pathname])
+  }, [pathname, hash])
 
   // Lock body scroll while the mobile drawer is open.
   useEffect(() => {
@@ -220,7 +221,7 @@ export default function Header() {
                             key={sub.label}
                             to={sub.to}
                             className="group"
-                            onClick={() => setOpenMenu(null)}
+                            {...hashLinkProps(sub.to, () => setOpenMenu(null))}
                             onBlur={(e) => {
                               const next = e.relatedTarget
                               const wrap = e.currentTarget.closest('[data-nav-item]')
@@ -321,7 +322,11 @@ export default function Header() {
                     <ul id={`mobile-sub-${navPanelId(item.label)}`} className="pb-4 pl-1">
                       {item.children.map((sub) => (
                         <li key={sub.label}>
-                          <Link to={sub.to} className="block py-2.5 font-body text-sm text-ge-graphite">
+                          <Link
+                            to={sub.to}
+                            className="block py-2.5 font-body text-sm text-ge-graphite"
+                            {...hashLinkProps(sub.to, () => setMobileOpen(false))}
+                          >
                             <span className="mr-2 text-ge-accent" aria-hidden="true">
                               //
                             </span>

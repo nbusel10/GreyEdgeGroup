@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
+import { hashLinkProps } from './ScrollToTop'
 import { Container } from './ui'
 import { org } from '../content/site'
 
@@ -115,6 +116,7 @@ export default function Footer() {
                     <Link
                       to={link.to}
                       className="font-body text-sm text-ge-silver transition-colors hover:text-ge-accent-bright"
+                      {...hashLinkProps(link.to)}
                     >
                       {link.label}
                     </Link>

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type MouseEvent } from 'react'
 import { useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { phases } from '../content/process'
 import { leadershipHashTarget } from '../lib/leadershipHash'
@@ -30,28 +30,69 @@ function headerOffsetFor(targetId: string) {
   return window.matchMedia('(min-width: 1024px)').matches ? 96 : 88
 }
 
-function scrollToHash(hash: string, behavior: ScrollBehavior = 'smooth') {
+function alignTo(el: HTMLElement, id: string) {
+  if (headerOffsetScrollIds.has(id)) {
+    const top = el.getBoundingClientRect().top + window.scrollY - headerOffsetFor(id)
+    // The two-argument form ignores `scroll-behavior: smooth` on <html>. A smooth
+    // scroll loses to the browser scrolling a focused footer or menu link into view.
+    window.scrollTo(0, Math.max(0, top))
+    return
+  }
+  const root = document.documentElement
+  const previous = root.style.scrollBehavior
+  root.style.scrollBehavior = 'auto'
+  el.scrollIntoView({ block: 'start' })
+  root.style.scrollBehavior = previous
+}
+
+/**
+ * Scroll to a hash target. Mouse clicks on header and footer links must not leave
+ * those links focused — the browser then scrolls the link into view, which for a
+ * footer link is the bottom of the page.
+ */
+export function scrollToHash(hash: string) {
   const id = scrollTargetId(hash.slice(1))
   let frames = 0
-  const tryScroll = () => {
+  let repeats = 0
+  let raf = 0
+
+  const step = () => {
     const el = document.getElementById(id)
-    if (el) {
-      // A footer or menu link stays focused after navigation, and the browser then
-      // scrolls that link into view — the bottom of the page — instead of the hash.
-      if (el instanceof HTMLElement && el.tabIndex === -1) {
-        el.focus({ preventScroll: true })
-      }
-      if (headerOffsetScrollIds.has(id)) {
-        const top = el.getBoundingClientRect().top + window.scrollY - headerOffsetFor(id)
-        window.scrollTo({ top: Math.max(0, top), behavior })
-        return
-      }
-      el.scrollIntoView({ behavior, block: 'start' })
+    if (!(el instanceof HTMLElement)) {
+      if (frames++ < 30) raf = requestAnimationFrame(step)
       return
     }
-    if (frames++ < 20) requestAnimationFrame(tryScroll)
+    const active = document.activeElement
+    if (active instanceof HTMLElement && active !== el && active.closest('header, footer')) {
+      active.blur()
+    }
+    if (el.tabIndex < 0) el.focus({ preventScroll: true })
+    alignTo(el, id)
+    if (repeats++ < 5) raf = requestAnimationFrame(step)
   }
-  return requestAnimationFrame(tryScroll)
+
+  raf = requestAnimationFrame(step)
+  return () => cancelAnimationFrame(raf)
+}
+
+/** Keep a mouse click from focusing a header or footer link before hash scrolling. */
+export function hashLinkProps(to: string, after?: () => void) {
+  return {
+    onMouseDown: (e: MouseEvent) => {
+      if (e.button !== 0) return
+      e.preventDefault()
+    },
+    onClick: () => {
+      after?.()
+      const split = to.indexOf('#')
+      if (split < 0) return
+      const path = to.slice(0, split)
+      const nextHash = to.slice(split)
+      if (path === window.location.pathname && nextHash === window.location.hash) {
+        scrollToHash(nextHash)
+      }
+    },
+  }
 }
 
 /**
@@ -109,26 +150,27 @@ export default function ScrollToTop() {
     if (lastKey === key) return
     lastKey = key
 
-    let raf = 0
+    let cancel = () => {}
 
     if (navType === 'POP') {
       const y = scrollPositions.get(locationKey)
       if (y != null) {
-        raf = requestAnimationFrame(() => {
-          window.scrollTo({ top: y, left: 0, behavior: 'auto' })
+        const raf = requestAnimationFrame(() => {
+          window.scrollTo(0, y)
         })
+        cancel = () => cancelAnimationFrame(raf)
       } else if (hash) {
-        raf = scrollToHash(hash, 'auto')
+        cancel = scrollToHash(hash)
       } else {
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+        window.scrollTo(0, 0)
       }
     } else if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+      window.scrollTo(0, 0)
     } else {
-      raf = scrollToHash(hash)
+      cancel = scrollToHash(hash)
     }
 
-    return () => cancelAnimationFrame(raf)
+    return cancel
   }, [pathname, hash, locationKey, navigate, navType])
 
   return null
