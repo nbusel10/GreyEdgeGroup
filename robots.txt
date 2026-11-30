@@ -1,4 +1,40 @@
+# Search and retrieval crawlers may read the public site.
+# The previous robots.txt allowed every crawler that was not named.
+# Named search crawlers stay allowed. Training and grounding tokens that
+# were already allowed, including Google-Extended, GPTBot, ClaudeBot, and
+# Applebot-Extended, are not newly blocked here.
+# A host firewall can still deny a crawler that this file allows.
+# That restriction has to be changed in the hosting account, not here.
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /seo/
 
 Sitemap: https://greyedgegroup.com/sitemap.xml

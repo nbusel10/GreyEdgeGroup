@@ -1,0 +1,59 @@
+# The GreyEdge Group
+
+> Thermal Utility Master Planners. The GreyEdge Group plans, designs, and delivers Thermal Energy Networks for developers, campuses, and communities. 300+ years of combined experience, one accountable partner from evaluation through expansion.
+
+The GreyEdge Group was founded in 2016. The firm plans, designs, and delivers thermal energy networks for developers, campuses, and communities. Published services are feasibility, retro-commissioning, ambient temperature loop design, geosystem commissioning, and ongoing technical partnership.
+
+## Primary pages
+
+- [Home](https://greyedgegroup.com/)
+- [Approach](https://greyedgegroup.com/approach)
+- [Projects](https://greyedgegroup.com/projects)
+- [Thermal Energy Networks 101](https://greyedgegroup.com/geothermal-101)
+- [About](https://greyedgegroup.com/about)
+- [Insights](https://greyedgegroup.com/insights)
+- [Start Planning](https://greyedgegroup.com/contact)
+
+## Services
+
+- Phase 1 Feasibility Study: Overall Program Planning; Hydrogeologic Assessments; Identifying and Ranking Sink / Source / Storage Opportunities (https://greyedgegroup.com/approach#services)
+- Phase 2 Feasibility Study: Governance Structure Facilitations; Energy Modeling; Risk Reduction Management (https://greyedgegroup.com/approach#services)
+- Retro-Commissioning: System Commissioning; System Performance Optimization; System Control Optimization; System Emissions Reduction (https://greyedgegroup.com/approach#services)
+- Design: Ambient Temperature Loop System Design; Best Value Design Trade-Offs (https://greyedgegroup.com/approach#services)
+- Geosystem Commissioning: Newly Constructed Geosystem Commissioning; Certified Geo Inspector Review (https://greyedgegroup.com/approach#services)
+- Ongoing Partnership: Technology Upgrade Planning; System Technical Training; Performance Monitoring and Evaluation (https://greyedgegroup.com/approach#services)
+
+## Projects
+
+- [Aspen School District](https://greyedgegroup.com/projects/aspen): See how the Aspen School District is evaluating next-generation energy infrastructure that supports students, facilities, and long-term sustainability goals.
+- [Vail](https://greyedgegroup.com/projects/vail): Discover how Vail is reimagining one of the nation’s largest snowmelt systems through innovative district energy planning that reduces emissions, improves resilience, and creates a roadmap for future growth.
+- [Steamboat Springs](https://greyedgegroup.com/projects/steamboat-springs): Explore how renewable energy resources and innovative district planning could help power the future of one of Colorado’s premier mountain destinations.
+- [32 ZED – Zero Energy District](https://greyedgegroup.com/projects/32-zed-zero-energy-district): Learn how a small mountain community is creating a replicable model for sustainable district energy and community-scale decarbonization.
+- [Breckenridge](https://greyedgegroup.com/projects/breckenridge): Learn how Breckenridge is laying the groundwork for a scalable thermal energy network designed to support sustainability, resilience, and future development.
+- [Colorado Mesa University](https://greyedgegroup.com/projects/colorado-mesa): See how Colorado Mesa University became a leading example of campus energy innovation through a phased geothermal and thermal network strategy.
+- [Crested Butte](https://greyedgegroup.com/projects/crested-butte): Discover how Crested Butte is leveraging local energy resources to create a resilient and scalable framework for community energy planning.
+- [Park City](https://greyedgegroup.com/projects/park-city): See how Park City is evaluating shared energy infrastructure to support redevelopment, strengthen sustainability goals, and create a flexible framework for long-term community growth.
+- [Telluride](https://greyedgegroup.com/projects/telluride): Discover how Telluride is combining housing, infrastructure, and clean energy planning to support long-term community goals and environmental leadership
+- [Pitkin County](https://greyedgegroup.com/projects/pitkin-county): See how Pitkin County Airport is evaluating geothermal and Ambient Temperature Loop opportunities to support long-term electrification, resiliency, and sustainability in Aspen’s alpine environment.
+- [Winter Park](https://greyedgegroup.com/projects/winter-park): Discover how Winter Park is advancing a community-scale Thermal Energy Network to support growth, electrification, and emissions reduction across mixed-use and municipal facilities.
+- [Mountain Village](https://greyedgegroup.com/projects/mountain-village): See how Mountain Village is evaluating geothermal infrastructure and an Ambient Temperature Loop to support long-term sustainability, resiliency, and district energy goals.
+- [Lexington](https://greyedgegroup.com/projects/lexington): See how Lexington evaluated geothermal infrastructure and Ambient Temperature Loop technology as a pathway for long-term community decarbonization.
+- [Fraser](https://greyedgegroup.com/projects/fraser): Explore how Fraser evaluated a geothermal heating district for planned Town-owned developments—and what the analysis revealed about local thermal resources and future potential.
+- [Hayden](https://greyedgegroup.com/projects/hayden): See how the Hayden Center is replacing conventional heating with an integrated geothermal HVAC system that supports town sustainability goals and long-term facility performance.
+- [Weber State University](https://greyedgegroup.com/projects/weber-state-university): Explore how Weber State University is transforming a traditional campus district energy system into a multi-source Thermal Energy Network, leveraging geothermal resources, electrification, and infrastructure to improve efficiency, resilience, sustainability.
+
+## Insights
+
+- [Colorado Mesa University: what a campus ATL delivers](https://greyedgegroup.com/insights/colorado-mesa-university): One of the first campus ambient loops in the country, CMU’s network shows how load diversity and hybrid system design can reduce utility demand across approximately 1.6 million square feet of connected campus buildings.
+- [Mountain towns, snowmelt, and the last 10%](https://greyedgegroup.com/insights/mountain-town-decarbonization): For mountain communities, snowmelt can be one of the largest and most difficult municipal heating loads to decarbonize. Vail, Colorado’s thermal energy network study shows how heat pumps, shared thermal resources, and existing peaking equipment can reduce natural gas use while limiting the electrical demand created by electrification.
+- [Why electrification doesn’t have to mean a grid upgrade](https://greyedgegroup.com/insights/peak-demand): Load diversity, thermal storage, and ambient loops can flatten peak electrical demand enough to avoid the utility upgrade entirely.
+- [Four pipes to two: Weber State University’s thermal energy network retrofit](https://greyedgegroup.com/insights/weber-state-four-pipes): Weber State converted a four-pipe campus system to a two-pipe loop over time, funded by a revolving green fund. Efficiency, electrification, and geo-exchange moved the carbon-neutrality target from 2050 to 2040.
+- [Diversity and the 50/90 rule](https://greyedgegroup.com/insights/multisource-networks): The coldest or hottest hour can size an entire heating and cooling system, even when it lasts only a small part of the year. Diversity and the 50/90 rule size a thermal network for how buildings actually run across all 8,760 hours.
+- [Pumping energy in ambient temperature loops](https://greyedgegroup.com/insights/pumping-energy): Moving water through an ambient temperature loop can matter as much as producing the heat. Pipe size, pump selection, and part-load control decide whether the network’s efficiency shows up on the electric bill.
+- [Multi-source ambient temperature loops: improving thermal network performance through resource diversity](https://greyedgegroup.com/insights/multi-source-ambient-loops): An ambient temperature loop lets buildings and thermal resources exchange heat on one shared pipe. Geo-exchange, wastewater, surface water, solar thermal, and storage can serve the same network, and the loop can draw on whichever resource is available.
+- [From first cost to long-term value](https://greyedgegroup.com/insights/lifecycle-cost): A low bid can become an expensive asset when the comparison stops at first cost. Energy, demand, water, maintenance, incentives, and electrical infrastructure decide which system is cheaper to own.
+- [Implementing TENs: from why to commissioning](https://greyedgegroup.com/insights/implementing-tens): Feasibility, hydrogeology, design, drilling, and commissioning practices that separate networks that expand from networks that stall.
+- [Understanding the ground: drilling and advanced thermal response testing](https://greyedgegroup.com/insights/advanced-thermal-response-testing): Two sites in the same region can hide different rock, groundwater, and thermal properties. Test drilling and an advanced thermal response test replace those assumptions with the measurements a borefield design needs.
+- [Who finances, owns, and operates the thermal network?](https://greyedgegroup.com/insights/governance-first): Public entity, utility, or third party: three ownership models, three sets of incentives, and the questions about billing, expansion, and performance each one has to answer.
+- [What other states should copy from Colorado’s geothermal policy](https://greyedgegroup.com/insights/colorado-policy-in-practice): Colorado shows how geothermal policy can grow from individual programs into a framework for energy planning. Other states can copy the principles behind utility planning, equipment replacement, project economics, and ownership.
+- [Geo Tri-Gen: geothermal power, heating, and cooling](https://greyedgegroup.com/insights/geo-power-and-tens): Shallow geothermal heats and cools buildings. Deep geothermal generates electricity. Used together, the heat left after power generation can supply a thermal network with heating and cooling as well.
