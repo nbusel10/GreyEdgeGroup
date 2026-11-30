@@ -2,117 +2,214 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://greyedgegroup.com/</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/approach</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/geothermal-101</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/about</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/insights</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/contact</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://greyedgegroup.com/privacy</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/accessibility</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://greyedgegroup.com/projects/aspen</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/vail</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/steamboat-springs</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/32-zed-zero-energy-district</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/breckenridge</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/colorado-mesa</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/crested-butte</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/park-city</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/telluride</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/pitkin-county</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/winter-park</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/mountain-village</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/lexington</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/fraser</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/hayden</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://greyedgegroup.com/projects/weber-state-university</loc>
-    <lastmod>2026-11-09</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/colorado-mesa-university</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/mountain-town-decarbonization</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/peak-demand</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/weber-state-four-pipes</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/multisource-networks</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/pumping-energy</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/multi-source-ambient-loops</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/lifecycle-cost</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/implementing-tens</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/advanced-thermal-response-testing</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/governance-first</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/colorado-policy-in-practice</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/insights/geo-power-and-tens</loc>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/matthew-garlick</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/richard-b-white</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/cary-smith</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/paul-bony</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/garen-ewbank</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/stephen-hamstra</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/john-mclennan</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/bill-odonnell</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/roshan-revankar</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/garry-sexton</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/mark-smith</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/jaiden-marriott</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/megan-lim</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/delaini-moss-marriott</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://greyedgegroup.com/team/ian-talbot</loc>
+    <priority>0.5</priority>
   </url>
 </urlset>
