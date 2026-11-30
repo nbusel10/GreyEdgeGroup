@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { hero, org } from '../content/site'
+import { hero } from '../content/site'
+import { pageMeta } from '../lib/seo'
 import { featuredProjects } from '../content/projects'
 import { insights } from '../content/insights'
 import Challenges from '../components/sections/Challenges'
@@ -30,10 +31,7 @@ export default function Home() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  usePageMeta({
-    title: `${org.name} — Thermal Energy Network Design Experts`,
-    description: org.description,
-  })
+  usePageMeta(pageMeta.home)
 
   return (
     <>

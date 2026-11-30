@@ -28,7 +28,7 @@ they can all run at the same time. Override it with the `PORT` environment varia
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Dev server with HMR |
-| `pnpm build` | Generates sitemap and share card, typechecks, builds to `dist/` |
+| `pnpm build` | Generates sitemap, llms.txt, and the share card, typechecks, builds, prerenders every public page, and fails if the HTML is an empty shell |
 | `pnpm preview` | Serves the built `dist/` locally |
 | `pnpm import:wp` | Re-pulls content from the WordPress site (see below) |
 
@@ -55,20 +55,35 @@ was written for this build. The importer never touches these.
 
 ## Deploying
 
-A push to `dev` builds the site, publishes that build to `main`, then tells cPanel to
-pull `main` into <https://thegreyedge.buselmeier.com>.
+Two GitHub Actions share one build. Each publishes the static site to its own branch
+and tells that environment’s cPanel clone to pull. They use different branches so a
+staging deploy cannot fast-forward the production checkout.
 
-The cPanel clone has to live in that subdomain’s document root and track `main`.
-Copy its deployment URL once:
+| Action | When it runs | Branch cPanel tracks | Where it goes |
+| --- | --- | --- | --- |
+| Staging | Push to `dev`, or **Run workflow** | `main` | <https://staging.greyedgegroup.com> |
+| Production | **Run workflow** only | `live` | <https://greyedgegroup.com> |
+
+`staging.greyedgegroup.com` is the cPanel subdomain at
+`/home/buselmei/public_html/staging.greyedgegroup.com`. Clone `main` into that folder.
+`main` is the built site. The preview at <https://thegreyedge.buselmeier.com> can stay until the nameservers change.
+
+Staging is that document root. Copy its deployment URL once:
 
 1. cPanel → **Git Version Control** → **Manage** on that repository → **Pull or Deploy**.
 2. Copy the deployment URL.
-3. GitHub → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
-   Name it `CPANEL_DEPLOY_URL` and paste the URL.
+3. GitHub → **Settings** → **Environments** → **staging** → **Add environment secret**.
+   Name it `STAGING_CPANEL_DEPLOY_URL` and paste the URL.
 
-Until that secret exists, the action updates `main` and then stops, which leaves the
-subdomain unchanged. `greyedgegroup.com` is a different host and is not updated by
-this deploy.
+Until that secret exists, Staging still updates `main` and then stops, which leaves
+the subdomain unchanged. On the Pull or Deploy tab, **Update from Remote** and then
+**Deploy HEAD Commit** does the same pull by hand.
+
+Production does not run on push. Before the first production run, add a second cPanel
+repository (do not switch the staging one). Point it at this GitHub repo, check out
+`live`, and set its path to the live site’s document root. Put that clone’s deployment
+URL in the **production** environment as `PRODUCTION_CPANEL_DEPLOY_URL`. The staging
+secret is never used for production.
 
 `pnpm build` still writes a static `dist/` if you need a manual upload. Client-side
 routes need `index.html` for unknown paths. `public/.htaccess` covers Apache;

@@ -6,12 +6,11 @@ import FinalCta from '../components/sections/FinalCta'
 import PageHero from '../components/PageHero'
 import { site } from '../content/images'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 
 export default function Approach() {
   usePageMeta({
-    title: 'Our Approach — The GreyEdge Group',
-    description:
-      'One accountable partner from evaluation through expansion. What 300+ years in the field taught us, the full capability set, and a process you can enter at any phase.',
+    ...pageMeta.approach,
     image: site['design-session'].src,
   })
 

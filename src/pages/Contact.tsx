@@ -6,6 +6,7 @@ import { doors } from '../content/advantage'
 import PageHero from '../components/PageHero'
 import { Btn, Container, Eyebrow } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 
 /**
  * Contact form.
@@ -31,9 +32,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 export default function Contact() {
   usePageMeta({
-    title: 'Contact — The GreyEdge Group',
-    description:
-      'Tell us about your project: a site, a study, a constraint, or just a hunch. We’ll tell you what we see.',
+    ...pageMeta.contact,
     image: site.contact.src,
   })
 

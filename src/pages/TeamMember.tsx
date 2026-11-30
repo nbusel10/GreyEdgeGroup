@@ -6,6 +6,7 @@ import { projects } from '../content/projects'
 import FinalCta from '../components/sections/FinalCta'
 import { Container, Eyebrow, Reveal, Section, proseLinkClass } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { teamMeta } from '../lib/seo'
 import { phrasesPattern } from '../lib/phrasePattern'
 
 const contactLinkClass =
@@ -100,11 +101,11 @@ export default function TeamMemberPage() {
   const { slug } = useParams<{ slug: string }>()
   const member = slug ? getMember(slug) : undefined
 
-  usePageMeta({
-    title: member ? `${member.name} — The GreyEdge Group` : 'Team — The GreyEdge Group',
-    description: member ? `${member.name}${member.role ? `, ${member.role}` : ''}. ${member.bio[0] ?? ''}`.slice(0, 300) : undefined,
-    image: member?.image ?? undefined,
-  })
+  usePageMeta(
+    member
+      ? { ...teamMeta(member), image: member.image ?? undefined }
+      : { title: 'Team — The GreyEdge Group', noindex: true, canonical: false },
+  )
 
   if (!member) return <Navigate to="/about#team" replace />
 

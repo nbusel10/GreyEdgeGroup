@@ -6,6 +6,7 @@ import { gaLabel } from '../lib/gaLabel'
 import { Btn, Container, Eyebrow, Reveal, Section, proseLinkClass } from '../components/ui'
 import { linkGeoTerms } from '../lib/linkGeoTerms'
 import { usePageMeta } from '../lib/meta'
+import { insightMeta } from '../lib/seo'
 
 /** Turn [1] markers into superscript links when the article has a source list. */
 function citeMarks(nodes: ReactNode[]): ReactNode[] {
@@ -30,11 +31,11 @@ export default function InsightDetail() {
   const { slug } = useParams<{ slug: string }>()
   const insight = slug ? getInsight(slug) : undefined
 
-  usePageMeta({
-    title: insight ? `${insight.title} — The GreyEdge Group` : 'Insight — The GreyEdge Group',
-    description: insight?.summary,
-    image: insight?.image ?? undefined,
-  })
+  usePageMeta(
+    insight?.body?.length
+      ? { ...insightMeta(insight), image: insight.image }
+      : { title: 'Insight — The GreyEdge Group', noindex: true, canonical: false },
+  )
 
   // Only slugs with a long-form body get a detail page; others keep deep-linking via `to`.
   if (!insight?.body?.length) {

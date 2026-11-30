@@ -3,13 +3,10 @@ import { org } from '../content/site'
 import PageHero from '../components/PageHero'
 import { Container, Reveal, Section, proseLinkClass } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 
 export default function Accessibility() {
-  usePageMeta({
-    title: 'Accessibility — The GreyEdge Group',
-    description:
-      'The GreyEdge Group builds greyedgegroup.com to WCAG 2.2 Level AA and welcomes reports of access barriers.',
-  })
+  usePageMeta(pageMeta.accessibility)
 
   return (
     <>

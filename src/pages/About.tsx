@@ -9,6 +9,7 @@ import Leadership from '../components/sections/Leadership'
 import FinalCta from '../components/sections/FinalCta'
 import { Container, Eyebrow, Reveal, Section } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 import { usePrefersReducedMotion } from '../lib/hooks'
 
 const proseLinkClass =
@@ -50,9 +51,7 @@ function linkProseNames(text: string): ReactNode[] {
 
 export default function About() {
   usePageMeta({
-    title: 'About — The GreyEdge Group',
-    description:
-      'Founded in 2016 as a collective of the thermal energy industry’s most accomplished practitioners. Meet the engineers, modelers, hydrogeologists and researchers behind GreyEdge.',
+    ...pageMeta.about,
     image: site['team-photo'].src,
   })
 

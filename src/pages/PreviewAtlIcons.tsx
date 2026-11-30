@@ -1,6 +1,7 @@
 import AtlDiagram from '../components/AtlDiagram'
 import { atlIcons } from '../components/AtlIcons'
 import { Container, Eyebrow, Section } from '../components/ui'
+import { usePageMeta } from '../lib/meta'
 
 /**
  * TEMPORARY review route for the ATL explainer icons, at /preview-atl-icons.
@@ -51,6 +52,11 @@ function Swatch({ token, bg, note }: { token: string; bg: string; note: string }
 }
 
 export default function PreviewAtlIcons() {
+  usePageMeta({
+    title: 'Preview — ATL icons — The GreyEdge Group',
+    description: 'Icon review for the ambient temperature loop diagram. Not the live site.',
+  })
+
   const buildings = atlIcons.filter((i) => i.group === 'Buildings')
   const resources = atlIcons.filter((i) => i.group === 'Resources')
 

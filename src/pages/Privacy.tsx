@@ -4,6 +4,7 @@ import { org } from '../content/site'
 import PageHero from '../components/PageHero'
 import { Container, Reveal, Section, proseLinkClass } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 
 const LAST_UPDATED = 'October 7, 2026'
 
@@ -174,11 +175,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
 ]
 
 export default function Privacy() {
-  usePageMeta({
-    title: 'Privacy Policy — The GreyEdge Group',
-    description:
-      'How The GreyEdge Group collects, uses, and protects information when you visit our website or contact us.',
-  })
+  usePageMeta(pageMeta.privacy)
 
   return (
     <>

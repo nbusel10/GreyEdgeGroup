@@ -1,4 +1,49 @@
+# Search and retrieval crawlers may read the public site.
+# Training crawlers are listed separately and are not granted access.
+# A host firewall can still deny a crawler that this file allows.
+# That restriction has to be changed in the hosting account, not here.
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
 User-agent: *
 Allow: /
+Disallow: /seo/
 
 Sitemap: https://greyedgegroup.com/sitemap.xml

@@ -9,6 +9,7 @@ import { resolveProjectTeamUrl } from '../lib/resolveProjectTeamUrl'
 import { projectDescriptionParts } from '../lib/projectDescription'
 import { getProjectPhaseLabel } from '../lib/projectPhaseLabel'
 import { usePageMeta } from '../lib/meta'
+import { projectMeta } from '../lib/seo'
 
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>()
@@ -18,11 +19,11 @@ export default function ProjectDetail() {
   const prev = idx > 0 ? projects[idx - 1] : projects[projects.length - 1]
   const next = idx < projects.length - 1 ? projects[idx + 1] : projects[0]
 
-  usePageMeta({
-    title: project ? `${project.name} — The GreyEdge Group` : 'Project — The GreyEdge Group',
-    description: project?.summary,
-    image: project?.image ?? undefined,
-  })
+  usePageMeta(
+    project
+      ? { ...projectMeta(project), image: project.image ?? undefined }
+      : { title: 'Project — The GreyEdge Group', noindex: true, canonical: false },
+  )
 
   if (!project) return <Navigate to="/projects" replace />
 

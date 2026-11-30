@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -5,19 +6,6 @@ import Analytics from './components/Analytics'
 import ScrollToTop from './components/ScrollToTop'
 import ScrollIndicator from './components/ScrollIndicator'
 import Home from './pages/Home'
-import PreviewHome from './pages/PreviewHome'
-import PreviewLessons from './pages/PreviewLessons'
-import PreviewProcess from './pages/PreviewProcess'
-import PreviewServices from './pages/PreviewServices'
-import PreviewAtlIcons from './pages/PreviewAtlIcons'
-import PreviewWordmark from './pages/PreviewWordmark'
-import PreviewHero from './pages/PreviewHero'
-import PreviewYear from './pages/PreviewYear'
-import PreviewTens101 from './pages/PreviewTens101'
-import PreviewTens101Short from './pages/PreviewTens101Short'
-import PreviewLoopConcepts from './pages/PreviewLoopConcepts'
-import PreviewHomeLoop from './pages/PreviewHomeLoop'
-import PreviewFaq from './pages/PreviewFaq'
 import Approach from './pages/Approach'
 import Projects from './pages/Projects'
 import ProjectDetail from './pages/ProjectDetail'
@@ -30,6 +18,21 @@ import Contact from './pages/Contact'
 import Privacy from './pages/Privacy'
 import Accessibility from './pages/Accessibility'
 import NotFound from './pages/NotFound'
+
+/** Development-only drafts. Vite removes the import when this is a production build. */
+const PreviewHome = import.meta.env.DEV ? lazy(() => import('./pages/PreviewHome')) : null
+const PreviewLessons = import.meta.env.DEV ? lazy(() => import('./pages/PreviewLessons')) : null
+const PreviewProcess = import.meta.env.DEV ? lazy(() => import('./pages/PreviewProcess')) : null
+const PreviewServices = import.meta.env.DEV ? lazy(() => import('./pages/PreviewServices')) : null
+const PreviewAtlIcons = import.meta.env.DEV ? lazy(() => import('./pages/PreviewAtlIcons')) : null
+const PreviewWordmark = import.meta.env.DEV ? lazy(() => import('./pages/PreviewWordmark')) : null
+const PreviewHero = import.meta.env.DEV ? lazy(() => import('./pages/PreviewHero')) : null
+const PreviewYear = import.meta.env.DEV ? lazy(() => import('./pages/PreviewYear')) : null
+const PreviewTens101 = import.meta.env.DEV ? lazy(() => import('./pages/PreviewTens101')) : null
+const PreviewTens101Short = import.meta.env.DEV ? lazy(() => import('./pages/PreviewTens101Short')) : null
+const PreviewLoopConcepts = import.meta.env.DEV ? lazy(() => import('./pages/PreviewLoopConcepts')) : null
+const PreviewHomeLoop = import.meta.env.DEV ? lazy(() => import('./pages/PreviewHomeLoop')) : null
+const PreviewFaq = import.meta.env.DEV ? lazy(() => import('./pages/PreviewFaq')) : null
 
 export default function App() {
   return (
@@ -46,28 +49,45 @@ export default function App() {
       <main id="main" className="flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/preview-home" element={<PreviewHome />} />
-          <Route path="/preview-lessons" element={<PreviewLessons />} />
-          <Route path="/preview-process" element={<PreviewProcess />} />
-          <Route path="/preview-services" element={<PreviewServices />} />
-          {/* Temporary: icon review for the ATL explainer. Remove with the page. */}
-          <Route path="/preview-atl-icons" element={<PreviewAtlIcons />} />
-          {/* Temporary: word-cycle animation review. Remove with the page. */}
-          <Route path="/preview-wordmark" element={<PreviewWordmark />} />
-          {/* Temporary: home hero drafts. Remove with the page. */}
-          <Route path="/preview-hero" element={<PreviewHero />} />
-          {/* Temporary: About founding-year title. Remove with the page. */}
-          <Route path="/preview-year" element={<PreviewYear />} />
-          {/* Temporary: Megan's Thermal Energy Networks 101 review. Remove with the page. */}
-          <Route path="/preview-tens-101" element={<PreviewTens101 />} />
-          {/* Temporary: shorter TEN 101 draft. Remove with the page. */}
-          <Route path="/preview-tens-101-short" element={<PreviewTens101Short />} />
-          {/* Temporary: Megan's notes on the four loop concepts. Remove with the page. */}
-          <Route path="/preview-loop-concepts" element={<PreviewLoopConcepts />} />
-          {/* Temporary: homepage placements for the loop animation. Remove with the page. */}
-          <Route path="/preview-home-loop" element={<PreviewHomeLoop />} />
-          {/* Temporary: FAQ reveal comparison. Remove with the page. */}
-          <Route path="/preview-faq" element={<PreviewFaq />} />
+          {PreviewHome && (
+            <Route path="/preview-home" element={<Suspense fallback={null}><PreviewHome /></Suspense>} />
+          )}
+          {PreviewLessons && (
+            <Route path="/preview-lessons" element={<Suspense fallback={null}><PreviewLessons /></Suspense>} />
+          )}
+          {PreviewProcess && (
+            <Route path="/preview-process" element={<Suspense fallback={null}><PreviewProcess /></Suspense>} />
+          )}
+          {PreviewServices && (
+            <Route path="/preview-services" element={<Suspense fallback={null}><PreviewServices /></Suspense>} />
+          )}
+          {PreviewAtlIcons && (
+            <Route path="/preview-atl-icons" element={<Suspense fallback={null}><PreviewAtlIcons /></Suspense>} />
+          )}
+          {PreviewWordmark && (
+            <Route path="/preview-wordmark" element={<Suspense fallback={null}><PreviewWordmark /></Suspense>} />
+          )}
+          {PreviewHero && (
+            <Route path="/preview-hero" element={<Suspense fallback={null}><PreviewHero /></Suspense>} />
+          )}
+          {PreviewYear && (
+            <Route path="/preview-year" element={<Suspense fallback={null}><PreviewYear /></Suspense>} />
+          )}
+          {PreviewTens101 && (
+            <Route path="/preview-tens-101" element={<Suspense fallback={null}><PreviewTens101 /></Suspense>} />
+          )}
+          {PreviewTens101Short && (
+            <Route path="/preview-tens-101-short" element={<Suspense fallback={null}><PreviewTens101Short /></Suspense>} />
+          )}
+          {PreviewLoopConcepts && (
+            <Route path="/preview-loop-concepts" element={<Suspense fallback={null}><PreviewLoopConcepts /></Suspense>} />
+          )}
+          {PreviewHomeLoop && (
+            <Route path="/preview-home-loop" element={<Suspense fallback={null}><PreviewHomeLoop /></Suspense>} />
+          )}
+          {PreviewFaq && (
+            <Route path="/preview-faq" element={<Suspense fallback={null}><PreviewFaq /></Suspense>} />
+          )}
           <Route path="/approach" element={<Approach />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />

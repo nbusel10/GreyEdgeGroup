@@ -5,46 +5,32 @@
  *
  * Runs automatically as part of `pnpm build`.
  */
-import { readFile, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import sharp from 'sharp'
+import { loadRegistry } from './load-registry.mjs'
 
 const SITE = 'https://greyedgegroup.com'
 
-/** The content files are plain TS literals, so the slugs can be read without a parser. */
-async function slugsFrom(file) {
-  const src = await readFile(file, 'utf8')
-  return [...src.matchAll(/^\s{4}slug: "([^"]+)"/gm)].map((m) => m[1])
-}
+async function writeGenerated(registry) {
+  const routes = registry.indexableRoutes()
 
-async function sitemap() {
-  const projects = await slugsFrom('src/content/projects.ts')
-  const team = await slugsFrom('src/content/team.ts')
-
-  const routes = [
-    { path: '/', priority: '1.0' },
-    { path: '/approach', priority: '0.9' },
-    { path: '/projects', priority: '0.9' },
-    { path: '/geothermal-101', priority: '0.9' },
-    { path: '/about', priority: '0.8' },
-    { path: '/insights', priority: '0.7' },
-    { path: '/contact', priority: '0.8' },
-    ...projects.map((s) => ({ path: `/projects/${s}`, priority: '0.7' })),
-    ...team.map((s) => ({ path: `/team/${s}`, priority: '0.5' })),
-  ]
-
-  const today = new Date().toISOString().slice(0, 10)
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${routes
   .map(
     (r) =>
-      `  <url>\n    <loc>${SITE}${r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${r.priority}</priority>\n  </url>`,
+      `  <url>\n    <loc>${SITE}${r.path === '/' ? '/' : r.path}</loc>\n    <priority>${r.priority}</priority>\n  </url>`,
   )
   .join('\n')}
 </urlset>
 `
   await writeFile('public/sitemap.xml', xml)
   console.log(`  sitemap.xml — ${routes.length} routes`)
+}
+
+async function llms(registry) {
+  await writeFile('public/llms.txt', registry.llmsText())
+  console.log('  llms.txt')
 }
 
 /**
@@ -90,5 +76,7 @@ async function ogImage() {
 }
 
 console.log('Generating static assets')
-await sitemap()
+const registry = await loadRegistry()
+await writeGenerated(registry)
+await llms(registry)
 await ogImage()

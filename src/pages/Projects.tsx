@@ -5,15 +5,14 @@ import PageHero from '../components/PageHero'
 import FinalCta from '../components/sections/FinalCta'
 import { Container, Reveal, Section } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 import { sortProjectsForListing } from '../lib/sortProjects'
 
 const listedProjects = sortProjectsForListing(projects)
 
 export default function Projects() {
   usePageMeta({
-    title: 'Projects — The GreyEdge Group',
-    description:
-      'Thermal Energy Network projects across mountain towns, campuses and districts, from Aspen and Vail to Colorado Mesa University and Weber State.',
+    ...pageMeta.projects,
     image: site['global-projects'].src,
   })
 

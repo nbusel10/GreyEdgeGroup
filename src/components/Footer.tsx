@@ -30,8 +30,6 @@ const columns: { title: string; links: { label: string; to: string }[] }[] = [
       { label: 'Industry Leadership', to: '/about#leadership' },
       { label: 'Projects', to: '/projects' },
       { label: 'Contact', to: '/contact' },
-      { label: 'Privacy Policy', to: '/privacy' },
-      { label: 'Accessibility', to: '/accessibility' },
     ],
   },
 ]

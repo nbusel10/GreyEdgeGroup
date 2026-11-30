@@ -8,12 +8,11 @@ import FinalCta from '../components/sections/FinalCta'
 import { gaLabel } from '../lib/gaLabel'
 import { Btn, Container, Eyebrow, Reveal, Section } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 
 export default function Insights() {
   usePageMeta({
-    title: 'Insights — The GreyEdge Group',
-    description:
-      'Technical education, case studies and policy commentary on thermal energy networks, ambient loops and district-scale decarbonization.',
+    ...pageMeta.insights,
     image: site.conference.src,
   })
 

@@ -9,6 +9,7 @@ import FinalCta from '../components/sections/FinalCta'
 import { gaLabel } from '../lib/gaLabel'
 import { Btn, Container, Eyebrow, Reveal, Section, proseLinkClass } from '../components/ui'
 import { usePageMeta } from '../lib/meta'
+import { pageMeta } from '../lib/seo'
 
 const schematic = {
   src: '/images/site/atl-schematic-nextemp.png',
@@ -113,6 +114,11 @@ const faqs: FaqItem[] = [
   },
 ]
 
+const faqSchema = faqs.map((f) => ({
+  q: f.q,
+  a: f.find ?? (typeof f.a === 'string' ? f.a : ''),
+}))
+
 function faqSearchText(f: FaqItem) {
   const body = f.find ?? (typeof f.a === 'string' ? f.a : '')
   return `${f.q} ${body}`.toLowerCase()
@@ -158,9 +164,12 @@ function FaqList({
               <FaqPlus open={open === i} />
             </button>
           </dt>
-          {open === i && (
-            <dd className="fade-slide-up max-w-3xl pb-7 font-body text-base leading-relaxed text-ge-graphite">{f.a}</dd>
-          )}
+          <dd
+            hidden={open !== i}
+            className={`${open === i ? 'fade-slide-up ' : ''}max-w-3xl pb-7 font-body text-base leading-relaxed text-ge-graphite`}
+          >
+            {f.a}
+          </dd>
         </div>
       ))}
     </dl>
@@ -169,10 +178,9 @@ function FaqList({
 
 export default function Geothermal101() {
   usePageMeta({
-    title: 'Thermal Energy Networks 101 — The GreyEdge Group',
-    description:
-      'How Thermal Energy Networks, ambient temperature loops and district-scale geothermal actually work, explained without the jargon.',
+    ...pageMeta.geothermal101,
     image: site['network-diagram'].src,
+    faqs: faqSchema,
   })
 
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -500,13 +508,13 @@ export default function Geothermal101() {
                   </span>
                   <FaqPlus open={moreFaqs} className="" />
                 </button>
-                {moreFaqs && (
+                <div hidden={!moreFaqs}>
                   <FaqList
                     items={faqs.slice(FAQ_LEAD)}
                     open={openMoreFaq}
                     onToggle={(i) => setOpenMoreFaq(openMoreFaq === i ? null : i)}
                   />
-                )}
+                </div>
               </>
             )}
           </div>
