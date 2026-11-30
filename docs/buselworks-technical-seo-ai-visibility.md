@@ -6,7 +6,7 @@ Reusable rules from the GreyEdge implementation. The canonical host, routes, and
 
 - The first HTML response for every indexable URL contains that page's headings, paragraphs, links, and metadata. An empty application root is a failed build.
 - Prefer build-time rendering on static hosts. Do not add a long-running Node server for shared hosting.
-- Do not hydrate a browser-captured DOM unless the markup is produced by the same server render the client hydrates. If capture and hydration can diverge, serve the snapshot for non-JavaScript clients and mount the interactive app with `createRoot` after hiding the snapshot, so visitors do not see two paints.
+- Do not hydrate a browser-captured DOM unless the markup is produced by the same server render the client hydrates. If capture and hydration can diverge, keep the snapshot visible and replace the root when the bundle loads. Do not hide the snapshot while waiting for JavaScript. A slow or failed bundle must leave the written page on screen.
 - Block analytics hosts during the capture step. Keep `send_page_view` false when the application sends its own page view.
 
 ## One route registry
@@ -21,9 +21,9 @@ Every indexable route has its own title, description, self-referencing canonical
 
 Keep search and retrieval tokens separate from training tokens.
 
-Allow search and retrieval: OAI-SearchBot, ChatGPT-User, Googlebot, Bingbot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Applebot.
+Allow search and retrieval explicitly: OAI-SearchBot, ChatGPT-User, Googlebot, Bingbot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Applebot.
 
-Do not grant training access by default: GPTBot, Google-Extended, ClaudeBot, Applebot-Extended. Google-Extended is a robots.txt token, not a separate user agent you can assume from a synthetic request.
+Keep that search list separate from training and grounding tokens. Do not add a `Disallow` for a token the site's previous robots.txt already allowed, including Google-Extended, GPTBot, ClaudeBot, and Applebot-Extended, unless the change is named and approved. Google-Extended is a robots.txt token, not a separate user agent you can assume from a synthetic request. GreyEdge's published robots file allowed every unnamed crawler, so those four tokens stay allowed.
 
 `robots.txt` cannot override a firewall 403. Test with documented user-agent strings and label those tests as simulated. Do not report that a vendor crawled the site unless the request came from that vendor's published network.
 

@@ -1,5 +1,8 @@
 # Search and retrieval crawlers may read the public site.
-# Training crawlers are listed separately and are not granted access.
+# The previous robots.txt allowed every crawler that was not named.
+# Named search crawlers stay allowed. Training and grounding tokens that
+# were already allowed, including Google-Extended, GPTBot, ClaudeBot, and
+# Applebot-Extended, are not newly blocked here.
 # A host firewall can still deny a crawler that this file allows.
 # That restriction has to be changed in the hosting account, not here.
 
@@ -29,18 +32,6 @@ Allow: /
 
 User-agent: Applebot
 Allow: /
-
-User-agent: GPTBot
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: Applebot-Extended
-Disallow: /
 
 User-agent: *
 Allow: /

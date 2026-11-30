@@ -51,8 +51,11 @@ for (const route of routes) {
   const links = doc.querySelectorAll('a[href]').map((anchor) => anchor.getAttribute('href') ?? '')
   const jsonLd = doc.querySelector('#ld-page')?.text ?? ''
   const expected = route.path === '/' ? `${SITE}/` : `${SITE}${route.path}`
-
   if (!root || root.childNodes.length === 0) fail(`${route.path} has an empty React root`)
+  if (!html.includes('data-snapshot')) fail(`${route.path} snapshot can be hidden from a failed JavaScript load`)
+  if (html.includes('data-prerender') || html.includes('html[data-prerender')) {
+    fail(`${route.path} snapshot hides the page until JavaScript runs`)
+  }
   if (text.length < 400) fail(`${route.path} HTML has too little text (${text.length})`)
   if (!h1) fail(`${route.path} HTML has no h1`)
   if (!title || !description) fail(`${route.path} HTML is missing metadata`)
@@ -76,6 +79,14 @@ for (const route of routes) {
   if (jsonLd.includes('22 Thermal') || jsonLd.includes('250+')) {
     fail(`${route.path} structured data uses an unconfirmed statistic`)
   }
+}
+
+const geothermal = await readFile(snapshotFile('/geothermal-101'), 'utf8')
+if (!geothermal.includes('Does it work in cold climates?')) {
+  fail('Geothermal 101 hides a FAQ answer from the static HTML')
+}
+if ((geothermal.match(/<details\b/g) || []).length < 8) {
+  fail('Geothermal 101 expandable answers are not available without JavaScript')
 }
 
 const notFound = parse(await readFile('dist/404.html', 'utf8'))
@@ -105,7 +116,9 @@ if (staging) {
   }
   for (const token of ['GPTBot', 'Google-Extended', 'ClaudeBot', 'Applebot-Extended']) {
     const block = robots.split(/(?=User-agent:)/).find((part) => part.startsWith(`User-agent: ${token}`))
-    if (!block || !/Disallow:\s*\//.test(block)) fail(`robots.txt does not keep ${token} out of training access`)
+    if (block && /Disallow:\s*\//.test(block)) {
+      fail(`robots.txt newly blocks ${token}, which the previous policy allowed`)
+    }
   }
   if (robots.includes('Disallow: /preview-')) {
     fail('robots.txt must not block preview URLs, or a noindex response cannot be seen')

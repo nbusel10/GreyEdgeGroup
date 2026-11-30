@@ -3,10 +3,9 @@
  * contains that page's text, headings, links, metadata, and structured data.
  *
  * The captured DOM is not hydrated. React's createRoot replaces #root after
- * load, because a browser-mutated tree is not hydration-compatible with this
- * app's reveal state and generated ids. A head script hides the snapshot until
- * that commit so visitors do not see two renders. With JavaScript disabled the
- * script does not run, and the written content stays visible.
+ * the bundle loads, because a browser-mutated tree is not hydration-compatible
+ * with this app's reveal state and generated ids. The snapshot is not hidden.
+ * If JavaScript is disabled, slow, or the bundle fails, the written page stays.
  *
  * Preview routes are not snapshotted. They are omitted from the production bundle.
  */
@@ -19,8 +18,6 @@ import { sitemapEntries } from './routes.mjs'
 const SITE = 'https://greyedgegroup.com'
 const PORT = 4187
 const NOT_FOUND_PATH = '/__missing-page__'
-const BOOT = `<script>document.documentElement.setAttribute("data-prerender","pending")</script>
-    <style>html[data-prerender="pending"] body{visibility:hidden}</style>`
 
 function snapshotPath(route) {
   if (route === '/') return join('dist', 'index.html')
@@ -28,8 +25,8 @@ function snapshotPath(route) {
 }
 
 function injectBoot(html) {
-  if (html.includes('data-prerender')) return html
-  return html.replace('<head>', `<head>\n    ${BOOT}`)
+  if (html.includes('data-snapshot')) return html
+  return html.replace('<html', '<html data-snapshot="1"')
 }
 
 function forceStagingNoindex(html) {

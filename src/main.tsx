@@ -19,13 +19,22 @@ const renderApp = () => {
   )
 }
 
-// Prerendered HTML is a crawlable snapshot, not a hydration target.
-// createRoot replaces #root. The pending flag hides that snapshot until the
-// replacement commits, so visitors do not see the static tree and then the
-// animated tree. Without JavaScript the flag is never set and the snapshot stays.
-if (document.documentElement.getAttribute('data-prerender') === 'pending') {
+// The snapshot stays on screen. createRoot replaces #root only after the
+// bundle runs. If that bundle never arrives, the written page remains.
+// data-snapshot lets the first paint keep revealed content visible, then
+// the flag is cleared so later navigations still animate.
+const fromSnapshot = document.documentElement.hasAttribute('data-snapshot')
+if (fromSnapshot) {
   flushSync(renderApp)
-  document.documentElement.removeAttribute('data-prerender')
+  // The snapshot already played the entrance. Lock it so replacing #root
+  // does not restart the fade and hide the hero again.
+  document.querySelectorAll('.fade-slide-up').forEach((el) => {
+    if (!(el instanceof HTMLElement)) return
+    el.style.animation = 'none'
+    el.style.opacity = '1'
+    el.style.transform = 'none'
+  })
+  document.documentElement.removeAttribute('data-snapshot')
 } else {
   renderApp()
 }

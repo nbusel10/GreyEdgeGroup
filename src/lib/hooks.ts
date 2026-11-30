@@ -3,13 +3,17 @@ import { useEffect, useRef, useState } from 'react'
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** True only while the first paint is replacing a crawlable snapshot. */
+const snapshotPaint = () =>
+  typeof document !== 'undefined' && document.documentElement.hasAttribute('data-snapshot')
+
 /**
  * Adds `is-visible` the first time an element scrolls into view, driving the
  * `.reveal` transition in index.css.
  */
 export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.15) {
   const ref = useRef<T | null>(null)
-  const [visible, setVisible] = useState(false)
+  const [visible, setVisible] = useState(snapshotPaint)
 
   useEffect(() => {
     const el = ref.current
@@ -37,11 +41,12 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
 /** Counts up to `target` once the element is on screen. */
 export function useCountUp(target: number, duration = 1600) {
   const { ref, visible } = useReveal<HTMLDivElement>(0.4)
-  const [value, setValue] = useState(0)
+  const [fromSnapshot] = useState(snapshotPaint)
+  const [value, setValue] = useState(() => (snapshotPaint() ? target : 0))
 
   useEffect(() => {
     if (!visible) return
-    if (prefersReducedMotion()) {
+    if (prefersReducedMotion() || fromSnapshot) {
       setValue(target)
       return
     }
@@ -56,7 +61,7 @@ export function useCountUp(target: number, duration = 1600) {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [visible, target, duration])
+  }, [visible, target, duration, fromSnapshot])
 
   return { ref, value }
 }

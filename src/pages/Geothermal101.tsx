@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { site } from '../content/images'
 import { loopConceptMore } from '../content/loopConceptNotes'
 import { doors } from '../content/advantage'
@@ -124,10 +124,10 @@ function faqSearchText(f: FaqItem) {
   return `${f.q} ${body}`.toLowerCase()
 }
 
-function FaqPlus({ open, className = 'mt-1.5' }: { open: boolean; className?: string }) {
+function FaqPlus({ className = 'mt-1.5' }: { className?: string }) {
   return (
     <svg
-      className={`h-4 w-4 shrink-0 text-ge-accent transition-transform ${open ? 'rotate-45' : ''} ${className}`}
+      className={`h-4 w-4 shrink-0 text-ge-accent transition-transform group-open:rotate-45 ${className}`}
       viewBox="0 0 16 16"
       fill="none"
       aria-hidden="true"
@@ -137,42 +137,35 @@ function FaqPlus({ open, className = 'mt-1.5' }: { open: boolean; className?: st
   )
 }
 
-function FaqList({
-  items,
-  open,
-  onToggle,
-}: {
-  items: FaqItem[]
-  open: number | null
-  onToggle: (i: number) => void
-}) {
+function FaqDetails({ item, startOpen = false }: { item: FaqItem; startOpen?: boolean }) {
+  const ref = useRef<HTMLDetailsElement>(null)
+  useLayoutEffect(() => {
+    if (startOpen && ref.current) ref.current.open = true
+  }, [startOpen])
+
   return (
-    <dl className="border-t border-ge-light">
-      {items.map((f, i) => (
-        <div key={f.q} className="border-b border-ge-light">
-          <dt>
-            <button
-              type="button"
-              data-ga-label={gaLabel('geo101_faq', f.q)}
-              onClick={() => onToggle(i)}
-              aria-expanded={open === i}
-              className="flex w-full items-start justify-between gap-6 py-6 text-left"
-            >
-              <span className="font-display text-xl font-bold uppercase leading-snug tracking-wide text-ge-black sm:text-2xl">
-                {f.q}
-              </span>
-              <FaqPlus open={open === i} />
-            </button>
-          </dt>
-          <dd
-            hidden={open !== i}
-            className={`${open === i ? 'fade-slide-up ' : ''}max-w-3xl pb-7 font-body text-base leading-relaxed text-ge-graphite`}
-          >
-            {f.a}
-          </dd>
-        </div>
+    <details ref={ref} className="group border-b border-ge-light">
+      <summary
+        data-ga-label={gaLabel('geo101_faq', item.q)}
+        className="flex w-full cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden"
+      >
+        <span className="font-display text-xl font-bold uppercase leading-snug tracking-wide text-ge-black sm:text-2xl">
+          {item.q}
+        </span>
+        <FaqPlus />
+      </summary>
+      <div className="max-w-3xl pb-7 font-body text-base leading-relaxed text-ge-graphite">{item.a}</div>
+    </details>
+  )
+}
+
+function FaqList({ items, startOpen = false }: { items: FaqItem[]; startOpen?: boolean }) {
+  return (
+    <div className="border-t border-ge-light">
+      {items.map((item, i) => (
+        <FaqDetails key={item.q} item={item} startOpen={startOpen && i === 0} />
       ))}
-    </dl>
+    </div>
   )
 }
 
@@ -183,9 +176,6 @@ export default function Geothermal101() {
     faqs: faqSchema,
   })
 
-  const [openFaq, setOpenFaq] = useState<number | null>(0)
-  const [openMoreFaq, setOpenMoreFaq] = useState<number | null>(null)
-  const [moreFaqs, setMoreFaqs] = useState(false)
   const [faqQuery, setFaqQuery] = useState('')
   const faqQueryText = faqQuery.trim().toLowerCase()
   const faqMatches = faqQueryText ? faqs.filter((f) => faqSearchText(f).includes(faqQueryText)) : []
@@ -465,11 +455,7 @@ export default function Geothermal101() {
             </span>
             <input
               value={faqQuery}
-              onChange={(e) => {
-                setFaqQuery(e.target.value)
-                setOpenFaq(null)
-                setOpenMoreFaq(null)
-              }}
+              onChange={(e) => setFaqQuery(e.target.value)}
               placeholder="Cold climates, ownership, financial…"
               className="mt-2 w-full border border-ge-light bg-white px-4 py-3 font-body text-sm text-ge-black placeholder:text-ge-steel focus:border-ge-accent focus:outline-none"
             />
@@ -478,43 +464,25 @@ export default function Geothermal101() {
           <div className="mt-8">
             {faqQuery.trim() ? (
               faqMatches.length > 0 ? (
-                <FaqList
-                  items={faqMatches}
-                  open={openFaq}
-                  onToggle={(i) => setOpenFaq(openFaq === i ? null : i)}
-                />
+                <FaqList items={faqMatches} />
               ) : (
                 <p className="border-y border-ge-light py-6 font-body text-base text-ge-graphite">No questions match.</p>
               )
             ) : (
               <>
-                <FaqList
-                  items={faqs.slice(0, FAQ_LEAD)}
-                  open={openFaq}
-                  onToggle={(i) => setOpenFaq(openFaq === i ? null : i)}
-                />
-                <button
-                  type="button"
-                  data-ga-label="geo101_faq_more"
-                  onClick={() => {
-                    setMoreFaqs((open) => !open)
-                    if (moreFaqs) setOpenMoreFaq(null)
-                  }}
-                  aria-expanded={moreFaqs}
-                  className="flex w-full items-center justify-between gap-6 border-b border-ge-light py-6 text-left"
-                >
-                  <span className="font-display text-xl font-bold uppercase leading-snug tracking-wide text-ge-black sm:text-2xl">
-                    More questions
-                  </span>
-                  <FaqPlus open={moreFaqs} className="" />
-                </button>
-                <div hidden={!moreFaqs}>
-                  <FaqList
-                    items={faqs.slice(FAQ_LEAD)}
-                    open={openMoreFaq}
-                    onToggle={(i) => setOpenMoreFaq(openMoreFaq === i ? null : i)}
-                  />
-                </div>
+                <FaqList items={faqs.slice(0, FAQ_LEAD)} startOpen />
+                <details className="group border-b border-ge-light">
+                  <summary
+                    data-ga-label="geo101_faq_more"
+                    className="flex w-full cursor-pointer list-none items-center justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden"
+                  >
+                    <span className="font-display text-xl font-bold uppercase leading-snug tracking-wide text-ge-black sm:text-2xl">
+                      More questions
+                    </span>
+                    <FaqPlus className="" />
+                  </summary>
+                  <FaqList items={faqs.slice(FAQ_LEAD)} />
+                </details>
               </>
             )}
           </div>
