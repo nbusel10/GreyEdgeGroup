@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: write
+  # Required by the reusable deploy workflow (upload-artifact / actions: write).
+  # Without this, Staging fails at startup after IndexNow added artifact upload.
+  actions: write
 
 jobs:
   deploy:
