@@ -1,7 +1,7 @@
 {
     "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
     "version": "1.0.0",
-    "generatedTime": 1796062280794,
+    "generatedTime": 1796855668567,
     "data": [
         {
             "type": "file",
@@ -16,8 +16,8 @@
         {
             "type": "file",
             "name": ".htaccess",
-            "size": 2181,
-            "hash": "c0dd6ba7132ec7d4262765b1160fba36fbd5ed9efaba546768286b11e381fbee"
+            "size": 3453,
+            "hash": "4d1e1260d2c5a8770a324a004ed6b73fb9281493ee7730e93e5500edf4eca4fb"
         },
         {
             "type": "file",
@@ -27,19 +27,25 @@
         },
         {
             "type": "file",
+            "name": "81036b19e6584bdca5209468b4faec98.txt",
+            "size": 33,
+            "hash": "11a1e7701f21fb96c2f81c150f4fb2b5d0974d1d9cdbd2f230ad2250252c62e1"
+        },
+        {
+            "type": "file",
             "name": "_redirects",
             "size": 232,
             "hash": "f85b6596cabc530d4b276da4d1d8cecd801ed83e1f1b8f7d1b2176441c9df5dd"
+        },
+        {
+            "type": "folder",
+            "name": "assets"
         },
         {
             "type": "file",
             "name": "contact.php",
             "size": 1722,
             "hash": "603c2aecc219c01e3598022fb99af348b5abc1004b9eef2a62dbd849e4a7b362"
-        },
-        {
-            "type": "folder",
-            "name": "assets"
         },
         {
             "type": "file",
@@ -114,14 +120,14 @@
             "hash": "acedcb4da19b9ff4c73c20ca1be5641e0c60aafd423060a72e523fbba8dee4e6"
         },
         {
+            "type": "folder",
+            "name": "images/brand"
+        },
+        {
             "type": "file",
             "name": "images/og-greyedge.webp",
             "size": 20620,
             "hash": "3333cac658d9fa2a9eadbb43601edda766a227983e2799ba0976ed9bba1ae66b"
-        },
-        {
-            "type": "folder",
-            "name": "images/brand"
         },
         {
             "type": "folder",
@@ -171,12 +177,6 @@
         },
         {
             "type": "file",
-            "name": "seo/insights.html",
-            "size": 47252,
-            "hash": "5a5730860d8b35d7935d057fb81761f8665881e74186d22de40757e1b58eb6a2"
-        },
-        {
-            "type": "file",
             "name": "seo/privacy.html",
             "size": 28980,
             "hash": "6a79971ec66119f3687662f48a84212c6a651982ebfe810507a3791c2a796162"
@@ -187,6 +187,12 @@
         },
         {
             "type": "file",
+            "name": "seo/insights.html",
+            "size": 47252,
+            "hash": "5a5730860d8b35d7935d057fb81761f8665881e74186d22de40757e1b58eb6a2"
+        },
+        {
+            "type": "file",
             "name": "seo/projects.html",
             "size": 58273,
             "hash": "ec1031b211434b05f6b88ceca9e0f8080abf195629492bb20fe1f9e3a8bf4115"
@@ -194,12 +200,6 @@
         {
             "type": "folder",
             "name": "seo/team"
-        },
-        {
-            "type": "file",
-            "name": "videos/hero-main.mp4",
-            "size": 16832932,
-            "hash": "534d9ed65d99963d5faa308308ac5cb5e47e700f94fe2ae6249e1ac67133908b"
         },
         {
             "type": "file",
@@ -215,6 +215,12 @@
         },
         {
             "type": "file",
+            "name": "videos/hero-main.mp4",
+            "size": 16832932,
+            "hash": "534d9ed65d99963d5faa308308ac5cb5e47e700f94fe2ae6249e1ac67133908b"
+        },
+        {
+            "type": "file",
             "name": "images/brand/edge-only-white.webp",
             "size": 2182,
             "hash": "1b59f0cfb664bb59228484e4eb81ee9ad0a92593341a1ea8db5110f30e6fe7ad"
@@ -227,15 +233,15 @@
         },
         {
             "type": "file",
-            "name": "images/brand/favicon.webp",
-            "size": 8640,
-            "hash": "47e22f3ef10597e0dcff009d4b35049f28c925992f090ccfc433856e46f5e9c0"
-        },
-        {
-            "type": "file",
             "name": "images/brand/ge-mark.webp",
             "size": 3274,
             "hash": "cc50b24b0d76b05d8d5ab8ee0efcccb3be8087a6aafc41d1c5bf7e86e87398a3"
+        },
+        {
+            "type": "file",
+            "name": "images/brand/favicon.webp",
+            "size": 8640,
+            "hash": "47e22f3ef10597e0dcff009d4b35049f28c925992f090ccfc433856e46f5e9c0"
         },
         {
             "type": "file",
@@ -265,12 +271,6 @@
         },
         {
             "type": "file",
-            "name": "images/projects/breckenridge.jpeg",
-            "size": 277748,
-            "hash": "9e8b2b5145a4f7f99e5437be5c9e625e84ff472c872a5c8f906fb0460cfd5056"
-        },
-        {
-            "type": "file",
             "name": "images/projects/aspen.webp",
             "size": 395268,
             "hash": "9966aa144b5c42b3abb9d7d265002eaf10bbacf330b7b7622aa93fc6ec0b7d4f"
@@ -282,8 +282,18 @@
             "hash": "e7c1216dbf7833058d4eddf1a3af3441b294eef9f0ddf871632876c7e548c1b2"
         },
         {
+            "type": "file",
+            "name": "images/projects/breckenridge.jpeg",
+            "size": 277748,
+            "hash": "9e8b2b5145a4f7f99e5437be5c9e625e84ff472c872a5c8f906fb0460cfd5056"
+        },
+        {
             "type": "folder",
             "name": "images/projects/crested-butte"
+        },
+        {
+            "type": "folder",
+            "name": "images/projects/fraser"
         },
         {
             "type": "file",
@@ -292,20 +302,16 @@
             "hash": "cdc291c0fc58fc3effe608fe37b32a8c0a065e1fe9e7628bfca9daa426768878"
         },
         {
-            "type": "folder",
-            "name": "images/projects/fraser"
+            "type": "file",
+            "name": "images/projects/fraser.jpg",
+            "size": 154355,
+            "hash": "2382123ca7d717da0f58c06313ac1e34ba7150f5c9101e29875c96259bd3f91b"
         },
         {
             "type": "file",
             "name": "images/projects/hayden.jpg",
             "size": 307134,
             "hash": "f685ec6a6595b2c92f42c21dd705b8cb7f9674b7f66b6ccb61feba0fda316479"
-        },
-        {
-            "type": "file",
-            "name": "images/projects/fraser.jpg",
-            "size": 154355,
-            "hash": "2382123ca7d717da0f58c06313ac1e34ba7150f5c9101e29875c96259bd3f91b"
         },
         {
             "type": "file",
@@ -338,14 +344,14 @@
             "name": "images/projects/pitkin-county"
         },
         {
-            "type": "folder",
-            "name": "images/projects/steamboat-springs"
-        },
-        {
             "type": "file",
             "name": "images/projects/pitkin-county.jpg",
             "size": 291930,
             "hash": "676bbb335b94ccb3b93be5372ce84d57e6240ceeed7f62023cb52671aea7d6cb"
+        },
+        {
+            "type": "folder",
+            "name": "images/projects/steamboat-springs"
         },
         {
             "type": "file",
@@ -391,15 +397,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/approach-existing-assets.webp",
-            "size": 93654,
-            "hash": "bc5d71cf470b7f525a7a7ee80c5d73ef76fb685ec8304517b41236a413a2d6ce"
-        },
-        {
-            "type": "file",
             "name": "images/site/advisory-meeting.webp",
             "size": 60710,
             "hash": "84611a2c129dd27fb35ac0a152fcbc804813d48105cd9589593ea483eff27bb4"
+        },
+        {
+            "type": "file",
+            "name": "images/site/approach-existing-assets.webp",
+            "size": 93654,
+            "hash": "bc5d71cf470b7f525a7a7ee80c5d73ef76fb685ec8304517b41236a413a2d6ce"
         },
         {
             "type": "file",
@@ -409,15 +415,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/blueprints.webp",
-            "size": 105000,
-            "hash": "fea60da3f48816fb29616b68d7057abc78766c548642b2edb13c6caf766a4e2b"
-        },
-        {
-            "type": "file",
             "name": "images/site/atl-schematic-nextemp.png",
             "size": 79630,
             "hash": "f1e0ff80e13d2fb9ac8ee593ff28d2ee8a86aef56e00375f9e958eb3b0220b0d"
+        },
+        {
+            "type": "file",
+            "name": "images/site/blueprints.webp",
+            "size": 105000,
+            "hash": "fea60da3f48816fb29616b68d7057abc78766c548642b2edb13c6caf766a4e2b"
         },
         {
             "type": "file",
@@ -457,15 +463,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/design-session.webp",
-            "size": 122640,
-            "hash": "d148480c20b5c32a3e9987e26dc854179e8331f6354036dcfeacd221fbe6a267"
-        },
-        {
-            "type": "file",
             "name": "images/site/district-scale-thermal-systems-site-planning.webp",
             "size": 154678,
             "hash": "a9f5afeda9806b3c0fa553792adae88552744290914dbc463dfc01cca26a80c7"
+        },
+        {
+            "type": "file",
+            "name": "images/site/design-session.webp",
+            "size": 122640,
+            "hash": "d148480c20b5c32a3e9987e26dc854179e8331f6354036dcfeacd221fbe6a267"
         },
         {
             "type": "file",
@@ -541,15 +547,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/insight-first-cost.webp",
-            "size": 69650,
-            "hash": "c0693854e7da63389e48e0652696df94641771d5fa3965e83894e17a464fb8c0"
-        },
-        {
-            "type": "file",
             "name": "images/site/insight-implementing-tens.webp",
             "size": 202894,
             "hash": "a5ac5960574712683634665486525b3d87f5a88dc27d427ac8f02c4a6789178e"
+        },
+        {
+            "type": "file",
+            "name": "images/site/insight-first-cost.webp",
+            "size": 69650,
+            "hash": "c0693854e7da63389e48e0652696df94641771d5fa3965e83894e17a464fb8c0"
         },
         {
             "type": "file",
@@ -613,15 +619,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/puzzle.webp",
-            "size": 28040,
-            "hash": "11932192ddfb96b5b9190e00f2554b71147727a9921978c6f2d4d0b6844c420a"
-        },
-        {
-            "type": "file",
             "name": "images/site/service-advisory.webp",
             "size": 86136,
             "hash": "a8f81aece9ba45a720ab695f66b92308192602a9030f221958089925e0e919ac"
+        },
+        {
+            "type": "file",
+            "name": "images/site/puzzle.webp",
+            "size": 28040,
+            "hash": "11932192ddfb96b5b9190e00f2554b71147727a9921978c6f2d4d0b6844c420a"
         },
         {
             "type": "file",
@@ -679,15 +685,15 @@
         },
         {
             "type": "file",
-            "name": "images/team/bill-odonnell.webp",
-            "size": 80182,
-            "hash": "94d03934e74b04b31629dfe176f1a383f2b5cb26559dd2ca299f8b96d13d3eff"
-        },
-        {
-            "type": "file",
             "name": "images/team/cary-smith.webp",
             "size": 77776,
             "hash": "7edc6dfa3156190c55ece9da1672cdfa494539eed2feebcd465745536852a844"
+        },
+        {
+            "type": "file",
+            "name": "images/team/bill-odonnell.webp",
+            "size": 80182,
+            "hash": "94d03934e74b04b31629dfe176f1a383f2b5cb26559dd2ca299f8b96d13d3eff"
         },
         {
             "type": "file",
@@ -823,15 +829,15 @@
         },
         {
             "type": "file",
-            "name": "seo/insights/peak-demand.html",
-            "size": 33137,
-            "hash": "1ffe0c2aef132d6041f0d331b94fa108fd9ff4ec1542c0bc6a031661b18fc1ba"
-        },
-        {
-            "type": "file",
             "name": "seo/insights/multisource-networks.html",
             "size": 34076,
             "hash": "ff4de3e8d01f717df6390fb97cc427d993f1921287638c732e531d05e376ff1f"
+        },
+        {
+            "type": "file",
+            "name": "seo/insights/peak-demand.html",
+            "size": 33137,
+            "hash": "1ffe0c2aef132d6041f0d331b94fa108fd9ff4ec1542c0bc6a031661b18fc1ba"
         },
         {
             "type": "file",
@@ -901,15 +907,15 @@
         },
         {
             "type": "file",
-            "name": "seo/projects/park-city.html",
-            "size": 33252,
-            "hash": "c49aa01bc08b9dd894890dc69216a3fd866b543818635194203c0b5a39646dd6"
-        },
-        {
-            "type": "file",
             "name": "seo/projects/pitkin-county.html",
             "size": 35118,
             "hash": "96fc0a5047525b587dcbe4aeae009ac4fd647945958a71456230021ed12d96dc"
+        },
+        {
+            "type": "file",
+            "name": "seo/projects/park-city.html",
+            "size": 33252,
+            "hash": "c49aa01bc08b9dd894890dc69216a3fd866b543818635194203c0b5a39646dd6"
         },
         {
             "type": "file",
@@ -961,15 +967,15 @@
         },
         {
             "type": "file",
-            "name": "seo/team/garen-ewbank.html",
-            "size": 34391,
-            "hash": "d3dde592981e0f77270505623f872f47ece0eb89860e8481fe760a76624482f0"
-        },
-        {
-            "type": "file",
             "name": "seo/team/garry-sexton.html",
             "size": 31368,
             "hash": "a890dd703575346967f0d5cfd9fde3bd3eecf2d90d604e414d43c7e4bc509354"
+        },
+        {
+            "type": "file",
+            "name": "seo/team/garen-ewbank.html",
+            "size": 34391,
+            "hash": "d3dde592981e0f77270505623f872f47ece0eb89860e8481fe760a76624482f0"
         },
         {
             "type": "file",
@@ -1095,15 +1101,15 @@
         },
         {
             "type": "file",
-            "name": "images/projects/crested-butte/gallery/geothermal-drill-rig-front.jpg",
-            "size": 137686,
-            "hash": "a8a5b5821976d0f5b209da6dea1a76279b4623b822b26782652c06f985cc5c39"
-        },
-        {
-            "type": "file",
             "name": "images/projects/crested-butte/gallery/geothermal-drill-rig-crew.jpg",
             "size": 105258,
             "hash": "76ea4e997fe31de7bbe3ff20f29b45373f9ca312ac2705b0001aae0d25698c36"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/crested-butte/gallery/geothermal-drill-rig-front.jpg",
+            "size": 137686,
+            "hash": "a8a5b5821976d0f5b209da6dea1a76279b4623b822b26782652c06f985cc5c39"
         },
         {
             "type": "file",
@@ -1185,9 +1191,9 @@
         },
         {
             "type": "file",
-            "name": "images/projects/steamboat-springs/gallery/plaza-turf.jpg",
-            "size": 164204,
-            "hash": "0f910c095379103aa43522c575b3f9f1c0eff083ea9ab29ae47e0b62e706c7f9"
+            "name": "images/projects/telluride/gallery/pvc-pipe-install-snow.jpg",
+            "size": 384114,
+            "hash": "1f5dd87f14e4c1cc90b1a435a2888bee8317b590f012daaaad3b637361c53b4d"
         },
         {
             "type": "file",
@@ -1197,9 +1203,9 @@
         },
         {
             "type": "file",
-            "name": "images/projects/telluride/gallery/pvc-pipe-install-snow.jpg",
-            "size": 384114,
-            "hash": "1f5dd87f14e4c1cc90b1a435a2888bee8317b590f012daaaad3b637361c53b4d"
+            "name": "images/projects/steamboat-springs/gallery/plaza-turf.jpg",
+            "size": 164204,
+            "hash": "0f910c095379103aa43522c575b3f9f1c0eff083ea9ab29ae47e0b62e706c7f9"
         },
         {
             "type": "file",
