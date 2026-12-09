@@ -6,9 +6,12 @@
   "description": "The GreyEdge Group — Thermal Utility Master Planners",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/gen-assets.mjs && tsc --noEmit && vite build && node scripts/apply-robots.mjs && node scripts/prerender.mjs && node scripts/validate-seo.mjs",
+    "build": "node scripts/gen-assets.mjs && tsc --noEmit && vite build && node scripts/apply-robots.mjs && node scripts/prerender.mjs && node scripts/write-seo-routes.mjs && node scripts/validate-seo.mjs",
     "preview": "vite preview",
-    "import:wp": "node scripts/import-wp.mjs"
+    "import:wp": "node scripts/import-wp.mjs",
+    "seo-routes": "node scripts/write-seo-routes.mjs",
+    "indexnow:dry-run": "node scripts/indexnow.mjs --mode dry-run --scope auto --publish-dir ./dist --routes ./src/seo-routes.json --config ./src/indexnow.json --asset-normalize vite --write-manifest ./.tmp-indexnow-manifest.json",
+    "indexnow:dry-run:initial": "node scripts/indexnow.mjs --mode dry-run --scope initial --publish-dir ./dist --routes ./src/seo-routes.json --config ./src/indexnow.json --asset-normalize vite --write-manifest ./.tmp-indexnow-manifest.json"
   },
   "dependencies": {
     "react": "^19.0.0",

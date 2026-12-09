@@ -164,6 +164,16 @@ if (insightRoutes.length !== longformInsights.length) fail('Insight route count 
 if (projectRoutes.length < 16) fail(`Expected every project route, found ${projectRoutes.length}`)
 if (teamRoutes.length !== 15) fail(`Expected 15 team profiles, found ${teamRoutes.length}`)
 
+const indexnow = JSON.parse(await readFile('src/indexnow.json', 'utf8'))
+if (!/^[a-zA-Z0-9-]{8,128}$/.test(indexnow.key || '')) fail('src/indexnow.json key is missing or invalid')
+const keyFile = join('dist', `${indexnow.key}.txt`)
+try {
+  const body = (await readFile(keyFile, 'utf8')).replace(/^\uFEFF/, '').trim()
+  if (body !== indexnow.key) fail(`IndexNow key file content mismatch in ${keyFile}`)
+  if (/<!DOCTYPE|<html[\s>]|<head[\s>]|<body[\s>]/i.test(body)) fail(`IndexNow key file ${keyFile} looks like HTML`)
+} catch {
+  fail(`Missing IndexNow key file ${keyFile}`)
+}
 
 const seoRoutes = JSON.parse(await readFile('src/seo-routes.json', 'utf8'))
 if (seoRoutes.origin !== SITE) fail(`seo-routes.json origin must be ${SITE}`)

@@ -3,9 +3,24 @@ name: Production
 # Manual only. Does not run on push. Public site is https://greyedgegroup.com.
 on:
   workflow_dispatch:
+    inputs:
+      indexnow_scope:
+        description: "IndexNow after deploy. auto = bootstrap all pages on first success, then only changes; initial = force all pages; skip = deploy without notifying (still advances the manifest)."
+        type: choice
+        options:
+          - auto
+          - initial
+          - skip
+        default: auto
+      indexnow_urls:
+        description: "Optional comma-separated canonical URLs. When set, overrides scope and submits only these URLs."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   deploy:
@@ -17,3 +32,5 @@ jobs:
       site_url: https://greyedgegroup.com
       # FTP login is already inside public_html, so this is the domain folder only.
       server_dir: /greyedgegroup.com/
+      indexnow_scope: ${{ inputs.indexnow_scope }}
+      indexnow_urls: ${{ inputs.indexnow_urls }}

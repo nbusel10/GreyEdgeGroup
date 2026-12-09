@@ -42,3 +42,9 @@ greyedge-staging-dist.zip
 # Presentation decks kept on local disk only, not distributed through the repo
 docs/presentations/*.pptx
 
+# IndexNow local dry-run artifacts
+.tmp-indexnow-manifest.json
+.tmp-indexnow-changed.json
+.indexnow-previous/
+.indexnow-current/
+

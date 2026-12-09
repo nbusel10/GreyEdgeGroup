@@ -19,9 +19,20 @@ on:
         description: Document root on the cPanel account, relative to the FTP home
         required: true
         type: string
+      indexnow_scope:
+        description: "IndexNow after production deploy. Staging ignores this (always skip)."
+        required: false
+        type: string
+        default: skip
+      indexnow_urls:
+        description: "Optional comma-separated canonical URLs. When set on production, overrides scope."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: deploy-${{ inputs.environment }}
@@ -59,6 +70,36 @@ jobs:
           SITE_ENVIRONMENT: ${{ inputs.environment }}
         run: pnpm build
 
+      # Capture the last successful IndexNow baseline before any upload.
+      # Production only. Staging never notifies IndexNow.
+      - name: Fetch previous IndexNow manifest
+        if: ${{ inputs.environment == 'production' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p .indexnow-previous
+          ORIGIN="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/seo-routes.json','utf8')).origin)")"
+          if curl -fsSL -o .indexnow-previous/indexnow-manifest.json "${ORIGIN}/indexnow-manifest.json"; then
+            echo "Loaded previous IndexNow manifest from ${ORIGIN}/indexnow-manifest.json"
+          else
+            echo "No previous IndexNow manifest on production yet."
+            rm -f .indexnow-previous/indexnow-manifest.json
+          fi
+
+      - name: Write current IndexNow manifest
+        if: ${{ inputs.environment == 'production' }}
+        run: |
+          mkdir -p .indexnow-current
+          node scripts/indexnow.mjs \
+            --mode dry-run \
+            --scope auto \
+            --publish-dir dist \
+            --routes src/seo-routes.json \
+            --config src/indexnow.json \
+            --asset-normalize vite \
+            --write-manifest .indexnow-current/indexnow-manifest.json \
+            --skip-key-check
+
       # Upload while dist/ still exists. Publishing checks out the dist branch
       # and removes this worktree, including dist/.
       - name: Upload to ${{ inputs.server_dir }}
@@ -69,7 +110,118 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
           server-dir: ${{ inputs.server_dir }}
+          # Leave files that exist only on the server, including Search Console
+          # verification files and the previous IndexNow manifest until the
+          # IndexNow step succeeds. Do not switch this to true.
           dangerous-clean-slate: false
+          exclude: |
+            **/indexnow-manifest.json
+
+      # IndexNow must never fail the website deploy. continue-on-error keeps
+      # the job green; --hard-fail lets the next step withhold the new
+      # manifest so the same URL set is retried next time.
+      - name: Notify IndexNow
+        id: indexnow
+        if: ${{ inputs.environment == 'production' && inputs.indexnow_scope != 'skip' }}
+        continue-on-error: true
+        env:
+          INDEXNOW_SCOPE: ${{ inputs.indexnow_scope }}
+          INDEXNOW_URLS: ${{ inputs.indexnow_urls }}
+        run: |
+          set -euo pipefail
+          PREV=""
+          if [ -f .indexnow-previous/indexnow-manifest.json ]; then
+            PREV="--previous-manifest .indexnow-previous/indexnow-manifest.json"
+          fi
+          if [ -n "${INDEXNOW_URLS}" ]; then
+            node scripts/indexnow.mjs \
+              --mode submit \
+              --scope urls \
+              --urls "${INDEXNOW_URLS}" \
+              --publish-dir dist \
+              --routes src/seo-routes.json \
+              --config src/indexnow.json \
+              --asset-normalize vite \
+              $PREV \
+              --write-manifest .indexnow-current/indexnow-manifest.json \
+              --hard-fail
+          else
+            node scripts/indexnow.mjs \
+              --mode submit \
+              --scope "${INDEXNOW_SCOPE}" \
+              --publish-dir dist \
+              --routes src/seo-routes.json \
+              --config src/indexnow.json \
+              --asset-normalize vite \
+              $PREV \
+              --write-manifest .indexnow-current/indexnow-manifest.json \
+              --hard-fail
+          fi
+
+      # Advance the baseline only after IndexNow succeeds, or when the
+      # operator explicitly skipped notifications. Failures keep the old
+      # remote manifest so the next deploy retries the same URL set.
+      #
+      # Never FTP from a one-file folder: FTP-Deploy-Action sync-deletes
+      # server files missing locally. Stage the manifest into dist/ and
+      # sync the full site tree instead.
+      - name: Stage IndexNow manifest for upload
+        if: ${{ inputs.environment == 'production' && (inputs.indexnow_scope == 'skip' || steps.indexnow.outcome == 'success') }}
+        run: cp .indexnow-current/indexnow-manifest.json dist/indexnow-manifest.json
+
+      - name: Publish IndexNow manifest
+        if: ${{ inputs.environment == 'production' && (inputs.indexnow_scope == 'skip' || steps.indexnow.outcome == 'success') }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ inputs.server_dir }}
+          dangerous-clean-slate: false
+
+      - name: Store IndexNow manifest artifact
+        if: ${{ inputs.environment == 'production' && (inputs.indexnow_scope == 'skip' || steps.indexnow.outcome == 'success') }}
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: indexnow-production-manifest
+          path: .indexnow-current/indexnow-manifest.json
+          overwrite: true
+          retention-days: 90
+
+      # Regression gate (Bluma): key must stay public after the full deploy,
+      # including manifest FTP. Never remove.
+      - name: Verify IndexNow key still public
+        if: ${{ always() && !cancelled() && inputs.environment == 'production' }}
+        run: |
+          set -euo pipefail
+          KEY="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/indexnow.json','utf8')).key)")"
+          ORIGIN="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/seo-routes.json','utf8')).origin)")"
+          KEY_URL="${ORIGIN}/${KEY}.txt"
+          echo "Post-workflow key check ${KEY_URL}"
+          HEADERS="$(mktemp)"
+          BODY="$(curl -fsSL -D "${HEADERS}" "${KEY_URL}")"
+          STATUS="$(awk 'NR==1 {print $2}' "${HEADERS}")"
+          TYPE="$(awk 'tolower($1)=="content-type:" {print tolower($0); exit}' "${HEADERS}")"
+          if [ "${STATUS}" != "200" ]; then
+            echo "Key file HTTP ${STATUS} after deploy (expected 200)"
+            exit 1
+          fi
+          if echo "${TYPE}" | grep -q 'text/html'; then
+            echo "Key file returned HTML content-type after deploy: ${TYPE}"
+            exit 1
+          fi
+          CLEAN="$(printf '%s' "${BODY}" | tr -d '\r' | sed 's/^\xEF\xBB\xBF//' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+          if echo "${CLEAN}" | grep -Eiq '<!DOCTYPE|<html|<body'; then
+            echo "Key file looks like an HTML fallback page after deploy"
+            exit 1
+          fi
+          if [ "${CLEAN}" != "${KEY}" ]; then
+            echo "Live key file content mismatch after deploy: ${KEY_URL}"
+            exit 1
+          fi
+          echo "Post-workflow key check passed."
 
       # Fast-forward only. cPanel cannot update unless this branch stays a
       # descendant of the checkout it already has.

@@ -1,0 +1,217 @@
+{
+  "origin": "https://greyedgegroup.com",
+  "pages": [
+    {
+      "path": "/",
+      "file": "index.html"
+    },
+    {
+      "path": "/approach",
+      "file": "seo/approach.html"
+    },
+    {
+      "path": "/projects",
+      "file": "seo/projects.html"
+    },
+    {
+      "path": "/geothermal-101",
+      "file": "seo/geothermal-101.html"
+    },
+    {
+      "path": "/about",
+      "file": "seo/about.html"
+    },
+    {
+      "path": "/insights",
+      "file": "seo/insights.html"
+    },
+    {
+      "path": "/contact",
+      "file": "seo/contact.html"
+    },
+    {
+      "path": "/privacy",
+      "file": "seo/privacy.html"
+    },
+    {
+      "path": "/accessibility",
+      "file": "seo/accessibility.html"
+    },
+    {
+      "path": "/projects/aspen",
+      "file": "seo/projects/aspen.html"
+    },
+    {
+      "path": "/projects/vail",
+      "file": "seo/projects/vail.html"
+    },
+    {
+      "path": "/projects/steamboat-springs",
+      "file": "seo/projects/steamboat-springs.html"
+    },
+    {
+      "path": "/projects/32-zed-zero-energy-district",
+      "file": "seo/projects/32-zed-zero-energy-district.html"
+    },
+    {
+      "path": "/projects/breckenridge",
+      "file": "seo/projects/breckenridge.html"
+    },
+    {
+      "path": "/projects/colorado-mesa",
+      "file": "seo/projects/colorado-mesa.html"
+    },
+    {
+      "path": "/projects/crested-butte",
+      "file": "seo/projects/crested-butte.html"
+    },
+    {
+      "path": "/projects/park-city",
+      "file": "seo/projects/park-city.html"
+    },
+    {
+      "path": "/projects/telluride",
+      "file": "seo/projects/telluride.html"
+    },
+    {
+      "path": "/projects/pitkin-county",
+      "file": "seo/projects/pitkin-county.html"
+    },
+    {
+      "path": "/projects/winter-park",
+      "file": "seo/projects/winter-park.html"
+    },
+    {
+      "path": "/projects/mountain-village",
+      "file": "seo/projects/mountain-village.html"
+    },
+    {
+      "path": "/projects/lexington",
+      "file": "seo/projects/lexington.html"
+    },
+    {
+      "path": "/projects/fraser",
+      "file": "seo/projects/fraser.html"
+    },
+    {
+      "path": "/projects/hayden",
+      "file": "seo/projects/hayden.html"
+    },
+    {
+      "path": "/projects/weber-state-university",
+      "file": "seo/projects/weber-state-university.html"
+    },
+    {
+      "path": "/insights/colorado-mesa-university",
+      "file": "seo/insights/colorado-mesa-university.html"
+    },
+    {
+      "path": "/insights/mountain-town-decarbonization",
+      "file": "seo/insights/mountain-town-decarbonization.html"
+    },
+    {
+      "path": "/insights/peak-demand",
+      "file": "seo/insights/peak-demand.html"
+    },
+    {
+      "path": "/insights/weber-state-four-pipes",
+      "file": "seo/insights/weber-state-four-pipes.html"
+    },
+    {
+      "path": "/insights/multisource-networks",
+      "file": "seo/insights/multisource-networks.html"
+    },
+    {
+      "path": "/insights/pumping-energy",
+      "file": "seo/insights/pumping-energy.html"
+    },
+    {
+      "path": "/insights/multi-source-ambient-loops",
+      "file": "seo/insights/multi-source-ambient-loops.html"
+    },
+    {
+      "path": "/insights/lifecycle-cost",
+      "file": "seo/insights/lifecycle-cost.html"
+    },
+    {
+      "path": "/insights/implementing-tens",
+      "file": "seo/insights/implementing-tens.html"
+    },
+    {
+      "path": "/insights/advanced-thermal-response-testing",
+      "file": "seo/insights/advanced-thermal-response-testing.html"
+    },
+    {
+      "path": "/insights/governance-first",
+      "file": "seo/insights/governance-first.html"
+    },
+    {
+      "path": "/insights/colorado-policy-in-practice",
+      "file": "seo/insights/colorado-policy-in-practice.html"
+    },
+    {
+      "path": "/insights/geo-power-and-tens",
+      "file": "seo/insights/geo-power-and-tens.html"
+    },
+    {
+      "path": "/team/matthew-garlick",
+      "file": "seo/team/matthew-garlick.html"
+    },
+    {
+      "path": "/team/richard-b-white",
+      "file": "seo/team/richard-b-white.html"
+    },
+    {
+      "path": "/team/cary-smith",
+      "file": "seo/team/cary-smith.html"
+    },
+    {
+      "path": "/team/paul-bony",
+      "file": "seo/team/paul-bony.html"
+    },
+    {
+      "path": "/team/garen-ewbank",
+      "file": "seo/team/garen-ewbank.html"
+    },
+    {
+      "path": "/team/stephen-hamstra",
+      "file": "seo/team/stephen-hamstra.html"
+    },
+    {
+      "path": "/team/john-mclennan",
+      "file": "seo/team/john-mclennan.html"
+    },
+    {
+      "path": "/team/bill-odonnell",
+      "file": "seo/team/bill-odonnell.html"
+    },
+    {
+      "path": "/team/roshan-revankar",
+      "file": "seo/team/roshan-revankar.html"
+    },
+    {
+      "path": "/team/garry-sexton",
+      "file": "seo/team/garry-sexton.html"
+    },
+    {
+      "path": "/team/mark-smith",
+      "file": "seo/team/mark-smith.html"
+    },
+    {
+      "path": "/team/jaiden-marriott",
+      "file": "seo/team/jaiden-marriott.html"
+    },
+    {
+      "path": "/team/megan-lim",
+      "file": "seo/team/megan-lim.html"
+    },
+    {
+      "path": "/team/delaini-moss-marriott",
+      "file": "seo/team/delaini-moss-marriott.html"
+    },
+    {
+      "path": "/team/ian-talbot",
+      "file": "seo/team/ian-talbot.html"
+    }
+  ]
+}
