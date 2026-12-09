@@ -6,6 +6,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
 import { parse } from 'node-html-parser'
 import { loadRegistry } from './load-registry.mjs'
+import { assertLegacyRedirects, legacyBiographyRedirects, retiredLegacyUrls } from './legacy-redirects.mjs'
 
 const SITE = 'https://greyedgegroup.com'
 const staging = process.env.SITE_ENVIRONMENT === 'staging'
@@ -27,6 +28,21 @@ const expectedLocs = routes.map((route) => (route.path === '/' ? `${SITE}/` : `$
 
 if (locs.length !== expectedLocs.length || locs.some((loc, index) => loc !== expectedLocs[index])) {
   fail(`Sitemap does not match the route registry (${locs.length} URLs, expected ${expectedLocs.length})`)
+}
+for (const [from] of legacyBiographyRedirects) {
+  if (locs.some((loc) => loc.endsWith(from))) fail(`Sitemap includes legacy biography ${from}`)
+}
+for (const retired of retiredLegacyUrls) {
+  if (locs.some((loc) => loc.endsWith(retired))) fail(`Sitemap includes retired URL ${retired}`)
+}
+const htaccess = await readFile('dist/.htaccess', 'utf8')
+try {
+  assertLegacyRedirects(
+    htaccess,
+    routes.map((route) => route.path),
+  )
+} catch (error) {
+  fail(error instanceof Error ? error.message : String(error))
 }
 if (sitemap.includes('<lastmod>')) fail('Sitemap must not stamp every URL with a build date')
 if (sitemap.includes('/preview-') || sitemap.includes('staging.greyedgegroup.com')) {
@@ -147,5 +163,12 @@ const teamRoutes = routes.filter((route) => route.kind === 'team')
 if (insightRoutes.length !== longformInsights.length) fail('Insight route count drifted from the content collection')
 if (projectRoutes.length < 16) fail(`Expected every project route, found ${projectRoutes.length}`)
 if (teamRoutes.length !== 15) fail(`Expected 15 team profiles, found ${teamRoutes.length}`)
+
+
+const seoRoutes = JSON.parse(await readFile('src/seo-routes.json', 'utf8'))
+if (seoRoutes.origin !== SITE) fail(`seo-routes.json origin must be ${SITE}`)
+if (!Array.isArray(seoRoutes.pages) || seoRoutes.pages.length !== routes.length) {
+  fail(`seo-routes.json page count ${seoRoutes.pages?.length ?? 0} does not match ${routes.length} indexable pages`)
+}
 
 console.log(`seo: ${routes.length} indexable pages, sitemap and snapshots match`)

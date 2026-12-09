@@ -46,3 +46,5 @@ The production build fails if any indexable snapshot is missing written content,
 ## Redirects
 
 On the canonical host, redirect HTTP to HTTPS, www to the apex, and `/index.html` to `/`. Preserve the path and query string. Unknown URLs return 404 with the branded page. Do not send unknown URLs to the homepage. Other domains are a separate host change and are not edited from the canonical site's rewrite rules.
+
+A legacy URL that still has a page returns 301 to that page's path. Place those rules after host canonicalization and before the unknown-URL rule, so a file or the 404 catch-all cannot claim them. Keep each target a path, so a staging host is not sent to production, and preserve the query string. One hop on the canonical host must land on the URL that returns 200. A retired URL with no current page stays on the branded 404. Do not recreate it and do not send it to the homepage. Leave redirect sources out of the sitemap. GreyEdge's biography map is in `public/.htaccess`. The build checks that map, and it checks that retired biographies and `/presentations.html` are not redirected.
