@@ -32,6 +32,26 @@
 
   RewriteRule ^index\.html$ / [R=301,L]
 
+  # Legacy biography URLs. One 301 to the current profile, before a file,
+  # snapshot, or the 404 rule can claim the request. The target is a path, so
+  # staging stays on staging. The query string is left intact. Retired
+  # biographies and /presentations.html are omitted and stay a branded 404.
+  # Do not point any of these at the homepage.
+  RewriteRule ^bios/garry\.html/?$ /team/garry-sexton [R=301,L]
+  RewriteRule ^bios/john\.html/?$ /team/john-mclennan [R=301,L]
+  RewriteRule ^bios/richard\.html/?$ /team/richard-b-white [R=301,L]
+  RewriteRule ^bios/roshan\.html/?$ /team/roshan-revankar [R=301,L]
+  RewriteRule ^bios/garen\.html/?$ /team/garen-ewbank [R=301,L]
+  RewriteRule ^bios/paul\.html/?$ /team/paul-bony [R=301,L]
+  RewriteRule ^bios/delaini\.html/?$ /team/delaini-moss-marriott [R=301,L]
+  RewriteRule ^bios/megan\.html/?$ /team/megan-lim [R=301,L]
+  RewriteRule ^bios/mark\.html/?$ /team/mark-smith [R=301,L]
+  RewriteRule ^bios/matthew\.html/?$ /team/matthew-garlick [R=301,L]
+  RewriteRule ^bios/cary\.html/?$ /team/cary-smith [R=301,L]
+  RewriteRule ^bios/bill\.html/?$ /team/bill-odonnell [R=301,L]
+  RewriteRule ^bios/jaiden\.html/?$ /team/jaiden-marriott [R=301,L]
+  RewriteRule ^bios/stephen-hamstra\.html/?$ /team/stephen-hamstra [R=301,L]
+
   # Real files and directories (assets, PHP, images, and the snapshot on the
   # internal pass) win.
   RewriteCond %{REQUEST_FILENAME} -f [OR]
