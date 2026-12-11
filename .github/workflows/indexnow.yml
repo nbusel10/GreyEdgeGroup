@@ -1,31 +1,24 @@
 name: IndexNow
 
-# Manual troubleshooting / one-off submissions. Does not deploy the site.
-# Prefer the Production workflow's IndexNow step for normal releases.
+# NEVER build the site. NEVER use FTP-Deploy-Action. NEVER full-tree FTP sync.
+# Standalone IndexNow fingerprints LIVE production HTML via --live only.
 on:
   workflow_dispatch:
     inputs:
       scope:
-        description: "What to submit. auto bootstraps all pages when no manifest exists; initial forces all pages; urls uses the list below."
         type: choice
-        options:
-          - initial
-          - urls
-          - auto
-          - verify-only
+        options: [initial, urls, auto, verify-only]
         default: initial
       urls:
-        description: "Comma-separated canonical production URLs (required for scope=urls)."
         required: false
         type: string
         default: ""
       dry_run:
-        description: "If true, plan only and do not call IndexNow."
         type: boolean
         default: true
 
 concurrency:
-  group: indexnow-greyedge
+  group: deploy-production
   cancel-in-progress: false
 
 permissions:
@@ -34,61 +27,30 @@ permissions:
 
 jobs:
   indexnow:
-    name: IndexNow
     runs-on: ubuntu-latest
     environment:
       name: production
       url: https://greyedgegroup.com
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - run: node scripts/check-indexnow-standalone-safety.mjs
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
-
-      - name: Build the site
-        env:
-          SITE_ENVIRONMENT: production
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm exec playwright install --with-deps chromium
-          pnpm build
-
       - name: Fetch previous IndexNow manifest
         if: ${{ inputs.scope != 'verify-only' }}
         continue-on-error: true
         run: |
-          set -euo pipefail
           mkdir -p .indexnow-previous
           ORIGIN="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/seo-routes.json','utf8')).origin)")"
-          if curl -fsSL -o .indexnow-previous/indexnow-manifest.json "${ORIGIN}/indexnow-manifest.json"; then
-            echo "Loaded previous IndexNow manifest from production"
-          else
-            echo "No previous IndexNow manifest on production yet."
-            rm -f .indexnow-previous/indexnow-manifest.json
-          fi
-
-      - name: Write current IndexNow manifest
+          curl -fsSL -o .indexnow-previous/indexnow-manifest.json "${ORIGIN}/indexnow-manifest.json" || rm -f .indexnow-previous/indexnow-manifest.json
+      - name: Write current IndexNow manifest (live)
         if: ${{ inputs.scope != 'verify-only' }}
         run: |
           mkdir -p .indexnow-current
-          node scripts/indexnow.mjs \
-            --mode dry-run \
-            --scope auto \
-            --publish-dir dist \
-            --routes src/seo-routes.json \
-            --config src/indexnow.json \
-            --asset-normalize vite \
-            --write-manifest .indexnow-current/indexnow-manifest.json \
-            --skip-key-check
-
+          node scripts/indexnow.mjs --live --mode dry-run --scope auto --routes src/seo-routes.json \
+            --config src/indexnow.json --asset-normalize vite \
+            --write-manifest .indexnow-current/indexnow-manifest.json --skip-key-check
       - name: Verify key or submit
         id: indexnow
         continue-on-error: ${{ inputs.dry_run == false || inputs.dry_run == 'false' }}
@@ -100,133 +62,42 @@ jobs:
           set -euo pipefail
           KEY="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/indexnow.json','utf8')).key)")"
           ORIGIN="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/seo-routes.json','utf8')).origin)")"
-          KEY_URL="${ORIGIN}/${KEY}.txt"
-
-          echo "Checking live key file ${KEY_URL}"
-          HEADERS="$(mktemp)"
-          BODY="$(curl -fsSL -D "${HEADERS}" "${KEY_URL}")"
-          STATUS="$(awk 'NR==1 {print $2}' "${HEADERS}")"
-          TYPE="$(awk 'tolower($1)=="content-type:" {print tolower($0); exit}' "${HEADERS}")"
-          if [ "${STATUS}" != "200" ]; then
-            echo "Key file HTTP ${STATUS} (expected 200)"
-            exit 1
-          fi
-          if echo "${TYPE}" | grep -q 'text/html'; then
-            echo "Key file returned HTML content-type: ${TYPE}"
-            exit 1
-          fi
-          CLEAN="$(printf '%s' "${BODY}" | tr -d '\r' | sed 's/^\xEF\xBB\xBF//')"
-          if echo "${CLEAN}" | grep -Eiq '<!DOCTYPE|<html|<body'; then
-            echo "Key file looks like an HTML fallback page"
-            exit 1
-          fi
-          if [ "${CLEAN}" != "${KEY}" ]; then
-            echo "Live key file content mismatch: ${KEY_URL}"
-            echo "Deploy production first so /${KEY}.txt is public, then re-run."
-            exit 1
-          fi
-          echo "Key file returned HTTP 200 with the exact plain-text key."
-
-          if [ "${SCOPE}" = "verify-only" ]; then
-            echo "verify-only complete."
-            exit 0
-          fi
-
+          curl -fsSL "${ORIGIN}/${KEY}.txt" | tr -d '\r' | grep -qx "${KEY}"
+          if [ "${SCOPE}" = "verify-only" ]; then exit 0; fi
           PREV=""
-          if [ -f .indexnow-previous/indexnow-manifest.json ]; then
-            PREV="--previous-manifest .indexnow-previous/indexnow-manifest.json"
-          fi
-
-          MODE="dry-run"
-          FAIL_MODE="--soft-fail"
-          if [ "${DRY_RUN}" = "false" ]; then
-            MODE="submit"
-            FAIL_MODE="--hard-fail"
-          fi
-
+          [ -f .indexnow-previous/indexnow-manifest.json ] && PREV="--previous-manifest .indexnow-previous/indexnow-manifest.json"
+          MODE=dry-run; FAIL_MODE=--soft-fail
+          [ "${DRY_RUN}" = "false" ] && MODE=submit && FAIL_MODE=--hard-fail
+          ARGS="--live --mode ${MODE} --routes src/seo-routes.json --config src/indexnow.json --asset-normalize vite $PREV --skip-key-check ${FAIL_MODE}"
           if [ "${SCOPE}" = "urls" ]; then
-            if [ -z "${URLS}" ]; then
-              echo "scope=urls requires the urls input"
-              exit 1
-            fi
-            node scripts/indexnow.mjs \
-              --mode "${MODE}" \
-              --scope urls \
-              --urls "${URLS}" \
-              --publish-dir dist \
-              --routes src/seo-routes.json \
-              --config src/indexnow.json \
-              --asset-normalize vite \
-              $PREV \
-              --write-manifest .indexnow-current/indexnow-manifest.json \
-              --skip-key-check \
-              ${FAIL_MODE}
+            node scripts/indexnow.mjs $ARGS --scope urls --urls "${URLS}"
           else
-            node scripts/indexnow.mjs \
-              --mode "${MODE}" \
-              --scope "${SCOPE}" \
-              --publish-dir dist \
-              --routes src/seo-routes.json \
-              --config src/indexnow.json \
-              --asset-normalize vite \
-              $PREV \
-              --write-manifest .indexnow-current/indexnow-manifest.json \
-              --skip-key-check \
-              ${FAIL_MODE}
+            node scripts/indexnow.mjs $ARGS --scope "${SCOPE}"
           fi
-
-      - name: Stage IndexNow manifest for upload
+      - name: Write publishable manifest (live)
         if: ${{ inputs.scope != 'verify-only' && (inputs.dry_run == false || inputs.dry_run == 'false') && steps.indexnow.outcome == 'success' }}
-        run: cp .indexnow-current/indexnow-manifest.json dist/indexnow-manifest.json
-
-      - name: Publish IndexNow manifest
+        env:
+          SCOPE: ${{ inputs.scope }}
+          URLS: ${{ inputs.urls }}
+        run: |
+          PREV=""
+          [ -f .indexnow-previous/indexnow-manifest.json ] && PREV="--previous-manifest .indexnow-previous/indexnow-manifest.json"
+          ARGS="--live --mode dry-run --routes src/seo-routes.json --config src/indexnow.json --asset-normalize vite $PREV --publishable --write-manifest .indexnow-current/indexnow-manifest.json --skip-key-check"
+          if [ "${SCOPE}" = "urls" ]; then
+            node scripts/indexnow.mjs $ARGS --scope urls --urls "${URLS}"
+          else
+            node scripts/indexnow.mjs $ARGS --scope "${SCOPE}"
+          fi
+      - name: Upload IndexNow manifest only (FTP PUT)
         if: ${{ inputs.scope != 'verify-only' && (inputs.dry_run == false || inputs.dry_run == 'false') && steps.indexnow.outcome == 'success' }}
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: /greyedgegroup.com/
-          dangerous-clean-slate: false
-
-      - name: Store IndexNow manifest artifact
-        if: ${{ inputs.scope != 'verify-only' && (inputs.dry_run == false || inputs.dry_run == 'false') && steps.indexnow.outcome == 'success' }}
-        uses: actions/upload-artifact@v4
-        continue-on-error: true
-        with:
-          name: indexnow-production-manifest
-          path: .indexnow-current/indexnow-manifest.json
-          overwrite: true
-          retention-days: 90
-
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: /greyedgegroup.com/
+        run: |
+          chmod +x scripts/ftp-put-one-file.sh
+          scripts/ftp-put-one-file.sh .indexnow-current/indexnow-manifest.json indexnow-manifest.json
       - name: Verify IndexNow key still public
         if: ${{ always() && !cancelled() && (inputs.dry_run == false || inputs.dry_run == 'false') }}
-        run: |
-          set -euo pipefail
-          KEY="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/indexnow.json','utf8')).key)")"
-          ORIGIN="$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/seo-routes.json','utf8')).origin)")"
-          KEY_URL="${ORIGIN}/${KEY}.txt"
-          echo "Post-workflow key check ${KEY_URL}"
-          HEADERS="$(mktemp)"
-          BODY="$(curl -fsSL -D "${HEADERS}" "${KEY_URL}")"
-          STATUS="$(awk 'NR==1 {print $2}' "${HEADERS}")"
-          TYPE="$(awk 'tolower($1)=="content-type:" {print tolower($0); exit}' "${HEADERS}")"
-          if [ "${STATUS}" != "200" ]; then
-            echo "Key file HTTP ${STATUS} after workflow (expected 200)"
-            exit 1
-          fi
-          if echo "${TYPE}" | grep -q 'text/html'; then
-            echo "Key file returned HTML content-type after workflow: ${TYPE}"
-            exit 1
-          fi
-          CLEAN="$(printf '%s' "${BODY}" | tr -d '\r' | sed 's/^\xEF\xBB\xBF//' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
-          if echo "${CLEAN}" | grep -Eiq '<!DOCTYPE|<html|<body'; then
-            echo "Key file looks like an HTML fallback page after workflow"
-            exit 1
-          fi
-          if [ "${CLEAN}" != "${KEY}" ]; then
-            echo "Live key file content mismatch after workflow: ${KEY_URL}"
-            exit 1
-          fi
-          echo "Post-workflow key check passed."
+        run: node scripts/indexnow.mjs --verify-key-only --routes src/seo-routes.json --config src/indexnow.json

@@ -12,17 +12,25 @@
  * IndexNow attempt (or an explicit skip). That way a failed submission is
  * retried automatically on the next production deploy.
  *
- * GreyEdge adaptation (React + Vite static FTP):
- * - Default --asset-normalize vite
- * - Publish dir is dist/; HTML snapshots live at index.html and seo/*.html
+ * Buselworks marketing site (Next.js static export):
+ * - Default --asset-normalize next (strip /_next/static/ chunk hashes)
+ * - Canonical URLs keep trailing slashes to match trailingSlash: true
  *
  * Usage:
- *   node scripts/indexnow.mjs --mode dry-run --scope auto --publish-dir ./dist --routes ./src/seo-routes.json --config ./src/indexnow.json
- *   node scripts/indexnow.mjs --mode submit --scope urls --urls https://greyedgegroup.com/about --publish-dir ./dist --routes ./src/seo-routes.json --config ./src/indexnow.json
+ *   node scripts/indexnow.mjs --mode dry-run --scope auto --publish-dir ./out --routes ./src/seo-routes.json --config ./src/indexnow.json --asset-normalize next
+ *   node scripts/indexnow.mjs --mode submit --scope urls --urls https://buselworks.com/about/ --publish-dir ./out --routes ./src/seo-routes.json --config ./src/indexnow.json --asset-normalize next
+ *   node scripts/indexnow.mjs --mode dry-run --scope auto --live --routes ./src/seo-routes.json --config ./src/indexnow.json --asset-normalize next
  */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  canonicalUrlKeys,
+  matchCanonicalUrl,
+  parseSitemapLocUrls,
+  pathFromCanonicalUrl,
+} from "./indexnow-live.mjs";
 
 const KEY_PATTERN = /^[a-zA-Z0-9-]{8,128}$/;
 const DEFAULT_ENDPOINT = "https://api.indexnow.org/indexnow";
@@ -37,15 +45,19 @@ Options:
   --mode dry-run|submit          dry-run never calls IndexNow (default: dry-run)
   --scope auto|initial|urls      auto diffs vs previous manifest (default: auto)
   --urls <csv>                   absolute canonical URLs for --scope urls
-  --publish-dir <path>           built site directory (required)
+  --publish-dir <path>           built site directory (required unless --live)
+  --live                         fingerprint live production HTML from sitemap (standalone workflow)
+  --origin <url>                 production origin (optional if --routes provides origin)
   --routes <path>                JSON route registry { origin, pages:[{path,file}] }
   --config <path>                JSON { key, endpoint? } (required)
   --previous-manifest <path>     manifest from the last successful IndexNow deploy
   --write-manifest <path>        write the current page fingerprint manifest
   --endpoint <url>               override API endpoint
-  --asset-normalize <vite|next|none>  strip churny asset hashes (default: vite)
+  --asset-normalize <vite|next|none>  strip churny asset hashes (default: next)
   --skip-key-check               do not fetch the live key file
   --require-key-check            fetch and validate the live key file even in dry-run
+  --verify-key-only              fetch and validate the live key file, then exit
+  --publishable                  with --write-manifest, merge baseline for --scope urls
   --soft-fail                    exit 0 after logging IndexNow/API failures
   --hard-fail                    exit non-zero on IndexNow/API failures (CI manifest gate)
 `);
@@ -58,6 +70,8 @@ function parseArgs(argv) {
     scope: "auto",
     urls: [],
     publishDir: null,
+    live: false,
+    originCli: null,
     routesPath: null,
     configPath: null,
     previousManifest: null,
@@ -66,6 +80,8 @@ function parseArgs(argv) {
     assetNormalize: "vite",
     skipKeyCheck: false,
     requireKeyCheck: false,
+    verifyKeyOnly: false,
+    publishable: false,
     softFail: null,
   };
 
@@ -94,6 +110,14 @@ function parseArgs(argv) {
       case "--publish-dir":
         if (!next) usage("--publish-dir requires a path");
         options.publishDir = resolve(process.cwd(), next);
+        i += 1;
+        break;
+      case "--live":
+        options.live = true;
+        break;
+      case "--origin":
+        if (!next) usage("--origin requires a URL");
+        options.originCli = next.replace(/\/$/, "");
         i += 1;
         break;
       case "--routes":
@@ -132,6 +156,12 @@ function parseArgs(argv) {
       case "--require-key-check":
         options.requireKeyCheck = true;
         break;
+      case "--verify-key-only":
+        options.verifyKeyOnly = true;
+        break;
+      case "--publishable":
+        options.publishable = true;
+        break;
       case "--soft-fail":
         options.softFail = true;
         break;
@@ -147,9 +177,15 @@ function parseArgs(argv) {
     }
   }
 
-  if (!options.publishDir) usage("--publish-dir is required");
-  if (!options.routesPath) usage("--routes is required");
   if (!options.configPath) usage("--config is required");
+  if (options.verifyKeyOnly) {
+    if (!options.routesPath && !options.originCli) usage("--verify-key-only requires --routes or --origin");
+  } else if (options.live) {
+    if (!options.routesPath && !options.originCli) usage("--live requires --routes or --origin");
+  } else {
+    if (!options.routesPath) usage("--routes is required");
+    if (!options.publishDir) usage("--publish-dir is required");
+  }
 
   if (options.softFail === null) {
     // Local submit defaults to soft-fail. CI production uses --hard-fail so the
@@ -200,6 +236,60 @@ function pageUrl(origin, path) {
   return `${origin}${path}`;
 }
 
+async function fetchProductionSitemapUrls(origin) {
+  const base = origin.replace(/\/$/, "");
+  const sitemapUrl = `${base}/sitemap.xml`;
+  const response = await fetch(sitemapUrl, {
+    headers: {
+      accept: "application/xml,text/xml,*/*;q=0.8",
+      "user-agent": "BuselworksIndexNow/1.0",
+    },
+    redirect: "follow",
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${sitemapUrl}: HTTP ${response.status}`);
+  }
+  const xml = await response.text();
+  const urls = parseSitemapLocUrls(xml, origin);
+  if (!urls.length) {
+    throw new Error(`No on-origin <loc> URLs in ${sitemapUrl}`);
+  }
+  console.log(`Loaded ${urls.length} URL(s) from live sitemap ${sitemapUrl}`);
+  return urls;
+}
+
+async function readLivePages(origin, sitemapUrls, assetNormalize) {
+  const pages = {};
+  for (const url of sitemapUrls) {
+    const parsed = new URL(url);
+    if (parsed.origin !== origin) {
+      throw new Error(`Refusing off-origin sitemap URL: ${url}`);
+    }
+    const response = await fetch(url, {
+      headers: {
+        accept: "text/html,application/xhtml+xml,*/*;q=0.8",
+        "user-agent": "BuselworksIndexNow/1.0",
+      },
+      redirect: "follow",
+    });
+    if (!response.ok) {
+      throw new Error(`Failed to fetch live HTML ${url}: HTTP ${response.status}`);
+    }
+    const contentType = (response.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("html")) {
+      throw new Error(`Live fetch ${url} returned non-HTML content-type: ${contentType}`);
+    }
+    const html = await response.text();
+    const path = pathFromCanonicalUrl(url);
+    pages[url] = {
+      path,
+      file: `(live)${path}`,
+      fingerprint: fingerprintHtml(html, assetNormalize),
+    };
+  }
+  return pages;
+}
+
 function readCurrentPages(publishDir, seo, assetNormalize) {
   const pages = {};
   for (const page of seo.pages) {
@@ -227,33 +317,25 @@ function buildManifest(pages, origin, key) {
   };
 }
 
-/**
- * Manifest to publish after a successful submission. For scope=urls, merge into
- * the previous baseline: update only submitted URLs, drop submitted deletions,
- * and keep other previous fingerprints (pending URLs stay pending).
- */
-function buildPublishableManifest(currentPages, previousManifest, submittedUrls, scope, origin, key) {
+/** For --scope urls after a successful submit: advance only submitted URLs; keep prior fingerprints for the rest. */
+function buildPublishablePages(currentPages, previousManifest, scope, submittedUrls) {
   if (scope !== "urls") {
-    return buildManifest(currentPages, origin, key);
+    return currentPages;
   }
 
   const previousPages = previousManifest?.pages ?? {};
-  const submittedSet = new Set(submittedUrls);
-  const pages = {};
+  const submitted = new Set(submittedUrls);
+  const pages = { ...previousPages };
 
-  for (const [url, page] of Object.entries(previousPages)) {
-    if (!submittedSet.has(url)) {
-      pages[url] = page;
-    }
-  }
-
-  for (const url of submittedUrls) {
+  for (const url of submitted) {
     if (currentPages[url]) {
       pages[url] = currentPages[url];
+    } else {
+      delete pages[url];
     }
   }
 
-  return buildManifest(pages, origin, key);
+  return pages;
 }
 
 function loadPreviousManifest(path) {
@@ -292,11 +374,14 @@ function normalizeProductionUrl(raw, origin) {
     throw new Error(`off-host or non-canonical: ${raw}`);
   }
   let path = parsed.pathname;
-  if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+  // Match Next.js trailingSlash: true canonicals used on this site.
+  if (!path || path === "/") return `${origin}/`;
+  if (!path.endsWith("/")) path = `${path}/`;
   return `${origin}${path}`;
 }
 
-function resolveSubmission(options, currentPages, previousManifest, origin) {
+function resolveSubmission(options, currentPages, previousManifest, origin, knownSitemapUrls = null) {
+  const sitemapKeys = knownSitemapUrls ? canonicalUrlKeys(knownSitemapUrls) : null;
   if (options.scope === "initial") {
     return {
       reason: "initial submission of every canonical sitemap URL",
@@ -311,7 +396,9 @@ function resolveSubmission(options, currentPages, previousManifest, origin) {
     const bad = [];
     for (const raw of options.urls) {
       try {
-        const url = normalizeProductionUrl(raw, origin);
+        const url = options.live
+          ? matchCanonicalUrl(raw, origin, sitemapKeys ?? canonicalUrlKeys(Object.keys(currentPages)), previousManifest?.pages)
+          : normalizeProductionUrl(raw, origin);
         if (!currentPages[url] && !(previousManifest?.pages?.[url])) {
           bad.push(raw);
           continue;
@@ -323,7 +410,7 @@ function resolveSubmission(options, currentPages, previousManifest, origin) {
     }
     if (bad.length) {
       throw new Error(
-        `Refusing non-canonical or off-host URLs: ${bad.join(", ")}. Only production canonical pages from the route registry (or previously deployed canonical URLs being deleted) are allowed.`,
+        `Refusing non-canonical or off-host URLs: ${bad.join(", ")}. Only production canonical pages from the live sitemap or route registry (or previously deployed canonical URLs being deleted) are allowed.`,
       );
     }
     return {
@@ -413,15 +500,17 @@ async function submitUrls({ endpoint, host, key, keyLocation, urls }) {
     const text = await response.text();
     const status = response.status;
 
-    if (status === 200) {
-      console.log(`IndexNow accepted submission with HTTP 200${text ? `: ${text}` : ""}`);
-      return { status, body: text };
-    }
-
-    if (status === 202) {
-      console.log(
-        `IndexNow accepted submission with HTTP 202 (pending key validation; confirm with post-workflow key check)${text ? `: ${text}` : ""}`,
-      );
+    if (status === 200 || status === 202) {
+      if (status === 202) {
+        console.log(
+          `IndexNow accepted submission with HTTP 202 (pending key validation)${text ? `: ${text}` : ""}`,
+        );
+        console.log(
+          "HTTP 202 does not prove key validation finished. Confirm the live key file after the workflow completes.",
+        );
+      } else {
+        console.log(`IndexNow accepted submission with HTTP 200${text ? `: ${text}` : ""}`);
+      }
       return { status, body: text };
     }
 
@@ -466,59 +555,83 @@ function printPlan(plan) {
   for (const url of plan.urls) console.log(`    - ${url}`);
 }
 
+function resolveOrigin(options, seoOrigin) {
+  const origin = (options.originCli || seoOrigin || "").replace(/\/$/, "");
+  if (!origin) {
+    throw new Error("Production origin is required (--origin or routes.origin)");
+  }
+  return origin;
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const indexnow = JSON.parse(readFileSync(options.configPath, "utf8"));
-  const seo = JSON.parse(readFileSync(options.routesPath, "utf8"));
+  const seo = options.routesPath ? JSON.parse(readFileSync(options.routesPath, "utf8")) : null;
   const endpoint = options.endpoint || indexnow.endpoint || DEFAULT_ENDPOINT;
 
-  if (!seo.origin || !Array.isArray(seo.pages)) {
+  if (seo && !seo.origin) {
+    throw new Error(`Routes file ${options.routesPath} must include { origin, ... }`);
+  }
+  if (seo && !options.live && !Array.isArray(seo.pages)) {
     throw new Error(`Routes file ${options.routesPath} must include { origin, pages:[{path,file}] }`);
   }
 
   assertKey(indexnow.key);
 
-  const keyFile = join(options.publishDir, `${indexnow.key}.txt`);
-  if (!existsSync(keyFile)) {
-    throw new Error(
-      `Built key file missing at ${keyFile}. Place ${indexnow.key}.txt in the public/static root so the build copies it.`,
-    );
-  }
-  const builtKey = normalizeKeyBody(readFileSync(keyFile, "utf8"));
-  assertPlainKeyBody(builtKey, indexnow.key, keyFile);
+  const origin = resolveOrigin(options, seo?.origin);
+  const host = hostFromOrigin(origin);
 
-  const currentPages = readCurrentPages(options.publishDir, seo, options.assetNormalize);
+  if (options.verifyKeyOnly) {
+    await verifyKeyFile({ origin, key: indexnow.key, endpointHost: host });
+    return;
+  }
+
+  let currentPages;
+  let sitemapUrls = null;
+
+  if (options.live) {
+    console.log(`Using LIVE production content from ${origin} (not local build).`);
+    sitemapUrls = await fetchProductionSitemapUrls(origin);
+    currentPages = await readLivePages(origin, sitemapUrls, options.assetNormalize);
+  } else {
+    const keyFile = join(options.publishDir, `${indexnow.key}.txt`);
+    if (!existsSync(keyFile)) {
+      throw new Error(
+        `Built key file missing at ${keyFile}. Place ${indexnow.key}.txt in the public/static root so the build copies it.`,
+      );
+    }
+    const builtKey = normalizeKeyBody(readFileSync(keyFile, "utf8"));
+    assertPlainKeyBody(builtKey, indexnow.key, keyFile);
+    currentPages = readCurrentPages(options.publishDir, { ...seo, origin }, options.assetNormalize);
+  }
+
   const previousManifest = loadPreviousManifest(options.previousManifest);
-  const manifest = buildManifest(currentPages, seo.origin, indexnow.key);
-  const plan = resolveSubmission(options, currentPages, previousManifest, seo.origin);
+  const plan = resolveSubmission(options, currentPages, previousManifest, origin, sitemapUrls);
 
   printPlan(plan);
 
-  const host = hostFromOrigin(seo.origin);
-  const keyLocation = `${seo.origin}/${indexnow.key}.txt`;
+  if (options.writeManifest) {
+    const pagesForManifest = options.publishable
+      ? buildPublishablePages(currentPages, previousManifest, options.scope, plan.urls)
+      : currentPages;
+    const manifest = buildManifest(pagesForManifest, origin, indexnow.key);
+    writeManifestFile(options.writeManifest, manifest);
+    if (options.publishable && options.scope === "urls") {
+      console.log(
+        `Publishable manifest: merged baseline; advanced fingerprints for ${plan.urls.length} submitted URL(s) only.`,
+      );
+    }
+  }
+  const keyLocation = `${origin}/${indexnow.key}.txt`;
 
   if (!plan.urls.length) {
     console.log("Nothing to submit.");
-    if (options.writeManifest && options.mode === "dry-run") {
-      writeManifestFile(options.writeManifest, manifest);
-    }
     return;
   }
 
   if (options.mode === "dry-run") {
-    if (options.writeManifest) {
-      const preview = buildPublishableManifest(
-        currentPages,
-        previousManifest,
-        plan.urls,
-        options.scope,
-        seo.origin,
-        indexnow.key,
-      );
-      writeManifestFile(options.writeManifest, preview);
-    }
     if (!options.skipKeyCheck && options.requireKeyCheck) {
-      await verifyKeyFile({ origin: seo.origin, key: indexnow.key, endpointHost: host });
+      await verifyKeyFile({ origin, key: indexnow.key, endpointHost: host });
     } else {
       console.log("Dry-run: skipping live key check and IndexNow API call.");
     }
@@ -530,7 +643,7 @@ async function main() {
 
   if (!options.skipKeyCheck) {
     try {
-      await verifyKeyFile({ origin: seo.origin, key: indexnow.key, endpointHost: host });
+      await verifyKeyFile({ origin, key: indexnow.key, endpointHost: host });
     } catch (error) {
       console.error(`IndexNow key verification failed: ${error.message}`);
       if (options.softFail) {
@@ -559,23 +672,17 @@ async function main() {
       return;
     }
     process.exitCode = 1;
-    return;
-  }
-
-  if (options.writeManifest) {
-    const publishable = buildPublishableManifest(
-      currentPages,
-      previousManifest,
-      plan.urls,
-      options.scope,
-      seo.origin,
-      indexnow.key,
-    );
-    writeManifestFile(options.writeManifest, publishable);
   }
 }
 
-main().catch((error) => {
-  console.error(error.message || error);
-  process.exit(1);
-});
+const isCli =
+  process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isCli) {
+  main().catch((error) => {
+    console.error(error.message || error);
+    process.exit(1);
+  });
+}
+
+export { parseSitemapLocUrls, matchCanonicalUrl };
