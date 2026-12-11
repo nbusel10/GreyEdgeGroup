@@ -1,7 +1,7 @@
 {
     "description": "DO NOT DELETE THIS FILE. This file is used to keep track of which files have been synced in the most recent deployment. If you delete this file a resync will need to be done (which can take a while) - read more: https://github.com/SamKirkland/FTP-Deploy-Action",
     "version": "1.0.0",
-    "generatedTime": 1796855668567,
+    "generatedTime": 1797005263872,
     "data": [
         {
             "type": "file",
@@ -71,15 +71,15 @@
         },
         {
             "type": "file",
-            "name": "index.html",
-            "size": 87066,
-            "hash": "38bbca54d5b55e01170175b8b6dfd070cad107ce6358a0334cbf64164650681a"
-        },
-        {
-            "type": "file",
             "name": "llms.txt",
             "size": 10104,
             "hash": "dcb9a71e11cbf7d5e7bbf7977bfdbb40b18c6ca9123b8fe9efe5cf2ae90217d0"
+        },
+        {
+            "type": "file",
+            "name": "index.html",
+            "size": 87066,
+            "hash": "38bbca54d5b55e01170175b8b6dfd070cad107ce6358a0334cbf64164650681a"
         },
         {
             "type": "file",
@@ -92,14 +92,14 @@
             "name": "seo"
         },
         {
+            "type": "folder",
+            "name": "videos"
+        },
+        {
             "type": "file",
             "name": "sitemap.xml",
             "size": 5837,
             "hash": "698e2cc09e9252cb61fd19d943e561ec58933a860fcb3d16f2f58499edf723fb"
-        },
-        {
-            "type": "folder",
-            "name": "videos"
         },
         {
             "type": "file",
@@ -124,14 +124,14 @@
             "name": "images/brand"
         },
         {
+            "type": "folder",
+            "name": "images/projects"
+        },
+        {
             "type": "file",
             "name": "images/og-greyedge.webp",
             "size": 20620,
             "hash": "3333cac658d9fa2a9eadbb43601edda766a227983e2799ba0976ed9bba1ae66b"
-        },
-        {
-            "type": "folder",
-            "name": "images/projects"
         },
         {
             "type": "folder",
@@ -140,6 +140,24 @@
         {
             "type": "folder",
             "name": "images/team"
+        },
+        {
+            "type": "file",
+            "name": "videos/greyedge-lockup.gif",
+            "size": 809734,
+            "hash": "e50102c287787fec124d71591c8c50a396876ccafd288d620c42f8ac148a68e9"
+        },
+        {
+            "type": "file",
+            "name": "videos/hero-main.mp4",
+            "size": 16832932,
+            "hash": "534d9ed65d99963d5faa308308ac5cb5e47e700f94fe2ae6249e1ac67133908b"
+        },
+        {
+            "type": "file",
+            "name": "videos/thermal-highway.gif",
+            "size": 210093,
+            "hash": "94b4ccb682610a3f8c03aeae5b694729728340997513c4343ed860779ddab389"
         },
         {
             "type": "file",
@@ -177,6 +195,12 @@
         },
         {
             "type": "file",
+            "name": "seo/insights.html",
+            "size": 47252,
+            "hash": "5a5730860d8b35d7935d057fb81761f8665881e74186d22de40757e1b58eb6a2"
+        },
+        {
+            "type": "file",
             "name": "seo/privacy.html",
             "size": 28980,
             "hash": "6a79971ec66119f3687662f48a84212c6a651982ebfe810507a3791c2a796162"
@@ -187,12 +211,6 @@
         },
         {
             "type": "file",
-            "name": "seo/insights.html",
-            "size": 47252,
-            "hash": "5a5730860d8b35d7935d057fb81761f8665881e74186d22de40757e1b58eb6a2"
-        },
-        {
-            "type": "file",
             "name": "seo/projects.html",
             "size": 58273,
             "hash": "ec1031b211434b05f6b88ceca9e0f8080abf195629492bb20fe1f9e3a8bf4115"
@@ -200,24 +218,6 @@
         {
             "type": "folder",
             "name": "seo/team"
-        },
-        {
-            "type": "file",
-            "name": "videos/greyedge-lockup.gif",
-            "size": 809734,
-            "hash": "e50102c287787fec124d71591c8c50a396876ccafd288d620c42f8ac148a68e9"
-        },
-        {
-            "type": "file",
-            "name": "videos/thermal-highway.gif",
-            "size": 210093,
-            "hash": "94b4ccb682610a3f8c03aeae5b694729728340997513c4343ed860779ddab389"
-        },
-        {
-            "type": "file",
-            "name": "videos/hero-main.mp4",
-            "size": 16832932,
-            "hash": "534d9ed65d99963d5faa308308ac5cb5e47e700f94fe2ae6249e1ac67133908b"
         },
         {
             "type": "file",
@@ -233,15 +233,15 @@
         },
         {
             "type": "file",
-            "name": "images/brand/ge-mark.webp",
-            "size": 3274,
-            "hash": "cc50b24b0d76b05d8d5ab8ee0efcccb3be8087a6aafc41d1c5bf7e86e87398a3"
-        },
-        {
-            "type": "file",
             "name": "images/brand/favicon.webp",
             "size": 8640,
             "hash": "47e22f3ef10597e0dcff009d4b35049f28c925992f090ccfc433856e46f5e9c0"
+        },
+        {
+            "type": "file",
+            "name": "images/brand/ge-mark.webp",
+            "size": 3274,
+            "hash": "cc50b24b0d76b05d8d5ab8ee0efcccb3be8087a6aafc41d1c5bf7e86e87398a3"
         },
         {
             "type": "file",
@@ -277,29 +277,29 @@
         },
         {
             "type": "file",
-            "name": "images/projects/colorado-mesa.webp",
-            "size": 71060,
-            "hash": "e7c1216dbf7833058d4eddf1a3af3441b294eef9f0ddf871632876c7e548c1b2"
-        },
-        {
-            "type": "file",
             "name": "images/projects/breckenridge.jpeg",
             "size": 277748,
             "hash": "9e8b2b5145a4f7f99e5437be5c9e625e84ff472c872a5c8f906fb0460cfd5056"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/colorado-mesa.webp",
+            "size": 71060,
+            "hash": "e7c1216dbf7833058d4eddf1a3af3441b294eef9f0ddf871632876c7e548c1b2"
         },
         {
             "type": "folder",
             "name": "images/projects/crested-butte"
         },
         {
-            "type": "folder",
-            "name": "images/projects/fraser"
-        },
-        {
             "type": "file",
             "name": "images/projects/crested-butte.jpeg",
             "size": 418023,
             "hash": "cdc291c0fc58fc3effe608fe37b32a8c0a065e1fe9e7628bfca9daa426768878"
+        },
+        {
+            "type": "folder",
+            "name": "images/projects/fraser"
         },
         {
             "type": "file",
@@ -354,14 +354,14 @@
             "name": "images/projects/steamboat-springs"
         },
         {
+            "type": "folder",
+            "name": "images/projects/telluride"
+        },
+        {
             "type": "file",
             "name": "images/projects/steamboat-springs.webp",
             "size": 302004,
             "hash": "b132314bace3c1b5986eb130c421531a03b4a4a98932b171df524a171c42c6d5"
-        },
-        {
-            "type": "folder",
-            "name": "images/projects/telluride"
         },
         {
             "type": "file",
@@ -463,15 +463,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/district-scale-thermal-systems-site-planning.webp",
-            "size": 154678,
-            "hash": "a9f5afeda9806b3c0fa553792adae88552744290914dbc463dfc01cca26a80c7"
-        },
-        {
-            "type": "file",
             "name": "images/site/design-session.webp",
             "size": 122640,
             "hash": "d148480c20b5c32a3e9987e26dc854179e8331f6354036dcfeacd221fbe6a267"
+        },
+        {
+            "type": "file",
+            "name": "images/site/district-scale-thermal-systems-site-planning.webp",
+            "size": 154678,
+            "hash": "a9f5afeda9806b3c0fa553792adae88552744290914dbc463dfc01cca26a80c7"
         },
         {
             "type": "file",
@@ -529,15 +529,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/insight-cmu.webp",
-            "size": 138664,
-            "hash": "cf6e68a7a6ac0b12b1cb5def675d0dbe9e5545d49226dd1d844a1c329d6efbc0"
-        },
-        {
-            "type": "file",
             "name": "images/site/insight-colorado-policy.webp",
             "size": 230838,
             "hash": "9e232f5b57f9486fcb9c11ded38bedcd8e0c5f3f4c62fb4569f892e4a4530ac8"
+        },
+        {
+            "type": "file",
+            "name": "images/site/insight-cmu.webp",
+            "size": 138664,
+            "hash": "cf6e68a7a6ac0b12b1cb5def675d0dbe9e5545d49226dd1d844a1c329d6efbc0"
         },
         {
             "type": "file",
@@ -547,15 +547,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/insight-implementing-tens.webp",
-            "size": 202894,
-            "hash": "a5ac5960574712683634665486525b3d87f5a88dc27d427ac8f02c4a6789178e"
-        },
-        {
-            "type": "file",
             "name": "images/site/insight-first-cost.webp",
             "size": 69650,
             "hash": "c0693854e7da63389e48e0652696df94641771d5fa3965e83894e17a464fb8c0"
+        },
+        {
+            "type": "file",
+            "name": "images/site/insight-implementing-tens.webp",
+            "size": 202894,
+            "hash": "a5ac5960574712683634665486525b3d87f5a88dc27d427ac8f02c4a6789178e"
         },
         {
             "type": "file",
@@ -577,15 +577,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/lifecycle-cost.webp",
-            "size": 259918,
-            "hash": "ec87dae68921b4597a73dcd2cf737bc1af7b423a7dd2509c6b3b47b955890b36"
-        },
-        {
-            "type": "file",
             "name": "images/site/mechanical-room.webp",
             "size": 240372,
             "hash": "72e6ec3ab15283fb6d74daf0343ea3956e416cd84ea75365e09209cfb93a5de2"
+        },
+        {
+            "type": "file",
+            "name": "images/site/lifecycle-cost.webp",
+            "size": 259918,
+            "hash": "ec87dae68921b4597a73dcd2cf737bc1af7b423a7dd2509c6b3b47b955890b36"
         },
         {
             "type": "file",
@@ -619,15 +619,15 @@
         },
         {
             "type": "file",
-            "name": "images/site/service-advisory.webp",
-            "size": 86136,
-            "hash": "a8f81aece9ba45a720ab695f66b92308192602a9030f221958089925e0e919ac"
-        },
-        {
-            "type": "file",
             "name": "images/site/puzzle.webp",
             "size": 28040,
             "hash": "11932192ddfb96b5b9190e00f2554b71147727a9921978c6f2d4d0b6844c420a"
+        },
+        {
+            "type": "file",
+            "name": "images/site/service-advisory.webp",
+            "size": 86136,
+            "hash": "a8f81aece9ba45a720ab695f66b92308192602a9030f221958089925e0e919ac"
         },
         {
             "type": "file",
@@ -685,12 +685,6 @@
         },
         {
             "type": "file",
-            "name": "images/team/cary-smith.webp",
-            "size": 77776,
-            "hash": "7edc6dfa3156190c55ece9da1672cdfa494539eed2feebcd465745536852a844"
-        },
-        {
-            "type": "file",
             "name": "images/team/bill-odonnell.webp",
             "size": 80182,
             "hash": "94d03934e74b04b31629dfe176f1a383f2b5cb26559dd2ca299f8b96d13d3eff"
@@ -700,6 +694,12 @@
             "name": "images/team/delaini-moss-marriott.webp",
             "size": 107344,
             "hash": "aa3e7e6fac76bf0368d0707ea0b2aa5b0245ef4da0f704664838f90d4a1135e0"
+        },
+        {
+            "type": "file",
+            "name": "images/team/cary-smith.webp",
+            "size": 77776,
+            "hash": "7edc6dfa3156190c55ece9da1672cdfa494539eed2feebcd465745536852a844"
         },
         {
             "type": "file",
@@ -787,12 +787,6 @@
         },
         {
             "type": "file",
-            "name": "seo/insights/colorado-policy-in-practice.html",
-            "size": 35944,
-            "hash": "625c968ac5aed8d105e0d93136564b026ba060b72e8bcac58d70b6a2257e6beb"
-        },
-        {
-            "type": "file",
             "name": "seo/insights/geo-power-and-tens.html",
             "size": 32253,
             "hash": "7618b2f61807efbc8538567e9c03d66445cf2f69f05cf6df64c8b645e04ae30f"
@@ -802,6 +796,12 @@
             "name": "seo/insights/governance-first.html",
             "size": 35305,
             "hash": "ef7167aafb9bce03ff03993dd479539bf56b3c4736dc0dbe9ac87421a5d6d93e"
+        },
+        {
+            "type": "file",
+            "name": "seo/insights/colorado-policy-in-practice.html",
+            "size": 35944,
+            "hash": "625c968ac5aed8d105e0d93136564b026ba060b72e8bcac58d70b6a2257e6beb"
         },
         {
             "type": "file",
@@ -872,8 +872,8 @@
         {
             "type": "file",
             "name": "seo/projects/colorado-mesa.html",
-            "size": 33666,
-            "hash": "072e1ca787fe94630ef4cd952282ace9602859694403887febe49f8867d4558d"
+            "size": 33650,
+            "hash": "a4f9e5d617902e426ede46b3ebf2cfbcfcef4537cb7b6a63d2e320df16789fd1"
         },
         {
             "type": "file",
@@ -907,15 +907,15 @@
         },
         {
             "type": "file",
-            "name": "seo/projects/pitkin-county.html",
-            "size": 35118,
-            "hash": "96fc0a5047525b587dcbe4aeae009ac4fd647945958a71456230021ed12d96dc"
-        },
-        {
-            "type": "file",
             "name": "seo/projects/park-city.html",
             "size": 33252,
             "hash": "c49aa01bc08b9dd894890dc69216a3fd866b543818635194203c0b5a39646dd6"
+        },
+        {
+            "type": "file",
+            "name": "seo/projects/pitkin-county.html",
+            "size": 35118,
+            "hash": "96fc0a5047525b587dcbe4aeae009ac4fd647945958a71456230021ed12d96dc"
         },
         {
             "type": "file",
@@ -967,15 +967,15 @@
         },
         {
             "type": "file",
-            "name": "seo/team/garry-sexton.html",
-            "size": 31368,
-            "hash": "a890dd703575346967f0d5cfd9fde3bd3eecf2d90d604e414d43c7e4bc509354"
-        },
-        {
-            "type": "file",
             "name": "seo/team/garen-ewbank.html",
             "size": 34391,
             "hash": "d3dde592981e0f77270505623f872f47ece0eb89860e8481fe760a76624482f0"
+        },
+        {
+            "type": "file",
+            "name": "seo/team/garry-sexton.html",
+            "size": 31368,
+            "hash": "a890dd703575346967f0d5cfd9fde3bd3eecf2d90d604e414d43c7e4bc509354"
         },
         {
             "type": "file",
@@ -1039,11 +1039,11 @@
         },
         {
             "type": "folder",
-            "name": "images/projects/32-zed-zero-energy-district/gallery"
+            "name": "images/projects/aspen/gallery"
         },
         {
             "type": "folder",
-            "name": "images/projects/aspen/gallery"
+            "name": "images/projects/32-zed-zero-energy-district/gallery"
         },
         {
             "type": "folder",
@@ -1055,15 +1055,15 @@
         },
         {
             "type": "folder",
-            "name": "images/projects/mountain-village/gallery"
-        },
-        {
-            "type": "folder",
             "name": "images/projects/park-city/gallery"
         },
         {
             "type": "folder",
             "name": "images/projects/pitkin-county/gallery"
+        },
+        {
+            "type": "folder",
+            "name": "images/projects/mountain-village/gallery"
         },
         {
             "type": "folder",
@@ -1083,12 +1083,6 @@
         },
         {
             "type": "file",
-            "name": "images/projects/32-zed-zero-energy-district/gallery/drill-rig-crew.jpg",
-            "size": 248978,
-            "hash": "613b5685036f7b6b55feadf051fc84b3f01856057249fea28a3f535b00fcb9a9"
-        },
-        {
-            "type": "file",
             "name": "images/projects/aspen/gallery/geological-cross-section.jpg",
             "size": 220529,
             "hash": "a6ab9fa05b33ab5d3285d5a5f93abb56928df95703debf7d9fad3d57bb1f4cce"
@@ -1098,6 +1092,12 @@
             "name": "images/projects/aspen/gallery/sonic-drill-rig.jpg",
             "size": 252692,
             "hash": "8f470c3e8a673e02a0607221035b5c8b37e4a9d01cbab81bc78fc108beb83d9c"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/32-zed-zero-energy-district/gallery/drill-rig-crew.jpg",
+            "size": 248978,
+            "hash": "613b5685036f7b6b55feadf051fc84b3f01856057249fea28a3f535b00fcb9a9"
         },
         {
             "type": "file",
@@ -1125,18 +1125,6 @@
         },
         {
             "type": "file",
-            "name": "images/projects/mountain-village/gallery/drill-rig-winter-village.jpg",
-            "size": 37796,
-            "hash": "691e0065d6feac599d4b1f4f44008021cdd13fbea44343d252e7791357858a4e"
-        },
-        {
-            "type": "file",
-            "name": "images/projects/mountain-village/gallery/team-ice-waterfall-cliff.jpg",
-            "size": 1818282,
-            "hash": "47ad8397020de90f2d90fc248c27bc1cb7287964df1364f3bf97a068e19e925b"
-        },
-        {
-            "type": "file",
             "name": "images/projects/park-city/gallery/drill-rig-front.jpg",
             "size": 143157,
             "hash": "9ee4cd8b907173f41c320a074687f308402756d2269523b8fff7ae519b86c724"
@@ -1158,6 +1146,18 @@
             "name": "images/projects/pitkin-county/gallery/drill-rig-stormy-field.jpg",
             "size": 211882,
             "hash": "60afeefb703afd9dfc7534be75488b3b65bbb68faac56b303a4f283252821651"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/mountain-village/gallery/drill-rig-winter-village.jpg",
+            "size": 37796,
+            "hash": "691e0065d6feac599d4b1f4f44008021cdd13fbea44343d252e7791357858a4e"
+        },
+        {
+            "type": "file",
+            "name": "images/projects/mountain-village/gallery/team-ice-waterfall-cliff.jpg",
+            "size": 1818282,
+            "hash": "47ad8397020de90f2d90fc248c27bc1cb7287964df1364f3bf97a068e19e925b"
         },
         {
             "type": "file",
@@ -1191,9 +1191,9 @@
         },
         {
             "type": "file",
-            "name": "images/projects/telluride/gallery/pvc-pipe-install-snow.jpg",
-            "size": 384114,
-            "hash": "1f5dd87f14e4c1cc90b1a435a2888bee8317b590f012daaaad3b637361c53b4d"
+            "name": "images/projects/steamboat-springs/gallery/plaza-turf.jpg",
+            "size": 164204,
+            "hash": "0f910c095379103aa43522c575b3f9f1c0eff083ea9ab29ae47e0b62e706c7f9"
         },
         {
             "type": "file",
@@ -1203,9 +1203,9 @@
         },
         {
             "type": "file",
-            "name": "images/projects/steamboat-springs/gallery/plaza-turf.jpg",
-            "size": 164204,
-            "hash": "0f910c095379103aa43522c575b3f9f1c0eff083ea9ab29ae47e0b62e706c7f9"
+            "name": "images/projects/telluride/gallery/pvc-pipe-install-snow.jpg",
+            "size": 384114,
+            "hash": "1f5dd87f14e4c1cc90b1a435a2888bee8317b590f012daaaad3b637361c53b4d"
         },
         {
             "type": "file",
